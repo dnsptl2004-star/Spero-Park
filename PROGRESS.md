@@ -13,8 +13,8 @@
 - [x] **Phase 5: Staff and Admin Portal** — Done: dashboard with Chart.js, enquiry inbox, gate check-in, CRUD, reports/CSV, settings, audit log
 - [x] **Phase 6: Data Import (`import_content`)** — Done: management command with dry-run & error report, sample CSVs, migration-howto.md
 - [x] **Phase 7: Seed Data (`seed_demo`)** — Done: 1 admin, 2 staff, 3 visitors, 8 facilities, 8 attractions, 6 activities, 5 events, 5 notices, 10 FAQs, 15 enquiries, 20 bookings, feedback, Pillow images
-- [ ] **Phase 8: Testing and Security** — In Progress
-- [ ] **Phase 9: Final Delivery** — Pending
+- [x] **Phase 8: Testing and Security** — Done: 8/8 Django tests passing; CSRF, honeypot, role permissions, image validation, and deploy checks verified
+- [ ] **Phase 9: Final Delivery** — In Progress
 
 ## Known Issues
 - `D:\SperoParkConnect` is outside the active sandbox workspace; project is built in `c:\Users\dnspt\OneDrive\Desktop\Spero Park`.
