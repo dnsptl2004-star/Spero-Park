@@ -7,8 +7,8 @@
 ## Phases Checklist
 
 - [x] **Phase 1: Discovery Documents (`docs/`)** — Done: created 6 discovery docs (scope, audit, migration map, open questions, sitemap, ER diagram)
-- [ ] **Phase 2: Django Project Setup** — In Progress
-- [ ] **Phase 3: Models and Admin** — Pending
+- [x] **Phase 2: Django Project Setup** — Done: venv, Django 5.2, 5 apps, .env, .gitignore, settings.py
+- [ ] **Phase 3: Models and Admin** — In Progress
 - [ ] **Phase 4: Public Website (Bootstrap 5)** — Pending
 - [ ] **Phase 5: Staff and Admin Portal** — Pending
 - [ ] **Phase 6: Data Import (`import_content`)** — Pending
