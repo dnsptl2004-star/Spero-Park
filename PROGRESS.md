@@ -12,8 +12,8 @@
 - [x] **Phase 4: Public Website (Bootstrap 5)** — Done: base template, M01-M15 public pages, forms with honeypot, accounts, 404/500
 - [x] **Phase 5: Staff and Admin Portal** — Done: dashboard with Chart.js, enquiry inbox, gate check-in, CRUD, reports/CSV, settings, audit log
 - [x] **Phase 6: Data Import (`import_content`)** — Done: management command with dry-run & error report, sample CSVs, migration-howto.md
-- [ ] **Phase 7: Seed Data (`seed_demo`)** — In Progress
-- [ ] **Phase 8: Testing and Security** — Pending
+- [x] **Phase 7: Seed Data (`seed_demo`)** — Done: 1 admin, 2 staff, 3 visitors, 8 facilities, 8 attractions, 6 activities, 5 events, 5 notices, 10 FAQs, 15 enquiries, 20 bookings, feedback, Pillow images
+- [ ] **Phase 8: Testing and Security** — In Progress
 - [ ] **Phase 9: Final Delivery** — Pending
 
 ## Known Issues
