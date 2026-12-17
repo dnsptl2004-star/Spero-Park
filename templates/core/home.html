@@ -1,17 +1,52 @@
 {% extends "base.html" %}
 {% block title %}{{ site_settings.park_name }} Connect | Home{% endblock %}
 {% block content %}
-<section class="hero-banner p-4 p-md-5 mb-4 shadow-sm">
+<section class="hero-banner p-4 p-md-5 mb-4">
   <div class="row align-items-center">
     <div class="col-lg-8">
+      <span class="hero-badge mb-3"><i class="bi bi-clock"></i> Open Daily: {{ site_settings.timings }}</span>
       <h1 class="display-5 fw-bold mb-2">Welcome to {{ site_settings.park_name }}</h1>
-      <p class="lead mb-3">{{ site_settings.tagline }}</p>
-      <p class="mb-4 small opacity-75">Open Daily: {{ site_settings.timings }}</p>
+      <p class="lead mb-4 opacity-90">{{ site_settings.tagline }}</p>
       <div class="d-flex flex-wrap gap-2">
-        <a href="{% url 'visitors:booking_create' %}" class="btn btn-warning fw-semibold px-4">Register Your Visit</a>
-        <a href="{% url 'park:attraction_list' %}" class="btn btn-outline-light px-4">Explore Attractions</a>
+        <a href="{% url 'visitors:booking_create' %}" class="btn btn-warning fw-semibold px-4 py-2"><i class="bi bi-calendar-check me-1"></i> Register Your Visit</a>
+        <a href="{% url 'park:attraction_list' %}" class="btn btn-outline-light px-4 py-2"><i class="bi bi-compass me-1"></i> Explore Attractions</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="row g-3 mb-4" aria-label="Quick links">
+  <div class="col-6 col-md-3">
+    <a href="{% url 'park:facility_list' %}" class="card quick-link-card card-hover text-decoration-none text-dark h-100">
+      <div class="card-body py-3 d-flex align-items-center gap-3">
+        <i class="bi bi-building-check fs-3 text-success"></i>
+        <div><div class="fw-bold small">Facilities</div><div class="text-muted" style="font-size:0.78rem;">Restrooms & Parking</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'park:trail_list' %}" class="card quick-link-card card-hover text-decoration-none text-dark h-100">
+      <div class="card-body py-3 d-flex align-items-center gap-3">
+        <i class="bi bi-signpost-split fs-3 text-success"></i>
+        <div><div class="fw-bold small">Park Trails</div><div class="text-muted" style="font-size:0.78rem;">Maps & Difficulty</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'park:gallery_list' %}" class="card quick-link-card card-hover text-decoration-none text-dark h-100">
+      <div class="card-body py-3 d-flex align-items-center gap-3">
+        <i class="bi bi-images fs-3 text-success"></i>
+        <div><div class="fw-bold small">Photo Gallery</div><div class="text-muted" style="font-size:0.78rem;">Park Highlights</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'visitors:enquiry_create' %}" class="card quick-link-card card-hover text-decoration-none text-dark h-100">
+      <div class="card-body py-3 d-flex align-items-center gap-3">
+        <i class="bi bi-chat-dots fs-3 text-success"></i>
+        <div><div class="fw-bold small">Contact Us</div><div class="text-muted" style="font-size:0.78rem;">Ask a Question</div></div>
+      </div>
+    </a>
   </div>
 </section>
 
