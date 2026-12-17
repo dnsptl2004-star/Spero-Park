@@ -9,6 +9,7 @@ urlpatterns = [
     path('', include('park.urls')),
     path('', include('visitors.urls')),
     path('accounts/', include('accounts.urls')),
+    path('portal/', include('dashboard.urls')),
 ]
 
 if settings.DEBUG:

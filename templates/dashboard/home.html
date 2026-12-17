@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Portal Dashboard | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h2 fw-bold text-success mb-0">Staff & Admin Portal</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'dashboard:booking_list' %}" class="btn btn-sm btn-park">Gate Check-in</a>
+    <a href="{% url 'dashboard:enquiry_inbox' %}" class="btn btn-sm btn-outline-success">Enquiry Inbox</a>
+    {% if is_admin %}
+      <a href="{% url 'dashboard:reports' %}" class="btn btn-sm btn-outline-success">Reports</a>
+      <a href="{% url 'dashboard:site_settings' %}" class="btn btn-sm btn-outline-secondary">Settings</a>
+      <a href="{% url 'dashboard:audit_log' %}" class="btn btn-sm btn-outline-secondary">Audit Log</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card border-success"><div class="card-body">
+      <div class="small text-muted">Today's Checked-in Visitors</div>
+      <div class="h3 fw-bold text-success mb-0">{{ today_visitors }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">Total Bookings</div>
+      <div class="h3 fw-bold mb-0">{{ total_bookings }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">Open Enquiries</div>
+      <div class="h3 fw-bold text-warning mb-0">{{ open_enquiries }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">Active Notices</div>
+      <div class="h3 fw-bold mb-0">{{ active_notices }}</div>
+    </div></div>
+  </div>
+</div>
+
+{% if is_admin %}
+<div class="mb-4">
+  <h2 class="h6 fw-bold text-muted">Manage Park Content</h2>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'dashboard:content_list' 'facility' %}" class="btn btn-sm btn-outline-dark">Facilities</a>
+    <a href="{% url 'dashboard:content_list' 'attraction' %}" class="btn btn-sm btn-outline-dark">Attractions</a>
+    <a href="{% url 'dashboard:content_list' 'activity' %}" class="btn btn-sm btn-outline-dark">Activities</a>
+    <a href="{% url 'dashboard:content_list' 'event' %}" class="btn btn-sm btn-outline-dark">Events</a>
+    <a href="{% url 'dashboard:content_list' 'notice' %}" class="btn btn-sm btn-outline-dark">Notices</a>
+    <a href="{% url 'dashboard:content_list' 'faq' %}" class="btn btn-sm btn-outline-dark">FAQs</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6 fw-bold">Visitors Per Day (Last 7 Days)</h2>
+      <canvas id="visitorsChart"></canvas>
+    </div></div>
+  </div>
+  <div class="col-lg-3">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6 fw-bold">Enquiries by Status</h2>
+      <canvas id="enquiriesChart"></canvas>
+    </div></div>
+  </div>
+  <div class="col-lg-3">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6 fw-bold">Popular Activities</h2>
+      <canvas id="activitiesChart"></canvas>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById('visitorsChart'), {
+    type: 'bar',
+    data: { labels: {{ day_labels_json|safe }}, datasets: [{ label: 'Visitors', data: {{ day_counts_json|safe }}, backgroundColor: '#1e6b3a' }] }
+  });
+  new Chart(document.getElementById('enquiriesChart'), {
+    type: 'doughnut',
+    data: { labels: {{ enq_labels_json|safe }}, datasets: [{ data: {{ enq_counts_json|safe }}, backgroundColor: ['#0d6efd', '#ffc107', '#198754'] }] }
+  });
+  new Chart(document.getElementById('activitiesChart'), {
+    type: 'pie',
+    data: { labels: {{ act_labels_json|safe }}, datasets: [{ data: {{ act_counts_json|safe }}, backgroundColor: ['#1e6b3a', '#2e8b57', '#66bb6a', '#a5d6a7', '#ffc107'] }] }
+  });
+</script>
+{% endblock %}

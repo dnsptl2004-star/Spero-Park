@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Reports | Portal{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 fw-bold text-success mb-0">Park Reports</h1>
+  <div>
+    <a href="{% url 'dashboard:reports_export_csv' %}" class="btn btn-sm btn-park">Export Bookings CSV</a>
+    <a href="{% url 'dashboard:home' %}" class="btn btn-sm btn-outline-secondary">Back</a>
+  </div>
+</div>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-3"><input type="date" name="start_date" value="{{ start_date }}" class="form-control"></div>
+  <div class="col-md-3"><input type="date" name="end_date" value="{{ end_date }}" class="form-control"></div>
+  <div class="col-md-2"><button type="submit" class="btn btn-park w-100">Filter</button></div>
+</form>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h6 fw-bold">Visitors Per Day</h2>
+      <ul class="list-group list-group-flush">
+        {% for row in visitors_per_day %}
+          <li class="list-group-item d-flex justify-content-between"><span>{{ row.visit_date }}</span><strong>{{ row.visitors }}</strong></li>
+        {% empty %}<li class="list-group-item text-muted">No data</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h6 fw-bold">Enquiries by Status</h2>
+      <ul class="list-group list-group-flush">
+        {% for row in enquiries_by_status %}
+          <li class="list-group-item d-flex justify-content-between"><span>{{ row.status }}</span><strong>{{ row.count }}</strong></li>
+        {% empty %}<li class="list-group-item text-muted">No data</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h6 fw-bold">Activity Popularity</h2>
+      <ul class="list-group list-group-flush">
+        {% for row in activity_popularity %}
+          <li class="list-group-item d-flex justify-content-between"><span>{{ row.activity_interest__name }}</span><strong>{{ row.count }}</strong></li>
+        {% empty %}<li class="list-group-item text-muted">No data</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

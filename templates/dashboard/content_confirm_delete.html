@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Confirm Delete | Portal{% endblock %}
+{% block content %}
+<div class="card border-danger">
+  <div class="card-body">
+    <h1 class="h4 text-danger fw-bold">Confirm Delete</h1>
+    <p>Are you sure you want to delete <strong>{{ instance }}</strong>?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      <a href="{% url 'dashboard:content_list' model_key %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

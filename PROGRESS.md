@@ -10,8 +10,8 @@
 - [x] **Phase 2: Django Project Setup** — Done: venv, Django 5.2, 5 apps, .env, .gitignore, settings.py
 - [x] **Phase 3: Models and Admin** — Done: core, park, visitors models, admin registration, setup_roles, AuditLog signals
 - [x] **Phase 4: Public Website (Bootstrap 5)** — Done: base template, M01-M15 public pages, forms with honeypot, accounts, 404/500
-- [ ] **Phase 5: Staff and Admin Portal** — In Progress
-- [ ] **Phase 6: Data Import (`import_content`)** — Pending
+- [x] **Phase 5: Staff and Admin Portal** — Done: dashboard with Chart.js, enquiry inbox, gate check-in, CRUD, reports/CSV, settings, audit log
+- [ ] **Phase 6: Data Import (`import_content`)** — In Progress
 - [ ] **Phase 7: Seed Data (`seed_demo`)** — Pending
 - [ ] **Phase 8: Testing and Security** — Pending
 - [ ] **Phase 9: Final Delivery** — Pending
