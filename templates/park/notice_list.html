@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Notices & Alerts | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Notices & Alerts</h1>
+<div class="list-group">
+  {% for notice in notices %}
+  <div class="list-group-item">
+    <div class="d-flex justify-content-between align-items-center">
+      <h2 class="h5 mb-1">{{ notice.title }}</h2>
+      <span class="badge bg-{% if notice.notice_type == 'weather' or notice.notice_type == 'closure' %}warning text-dark{% else %}info text-dark{% endif %}">
+        {{ notice.get_notice_type_display }}
+      </span>
+    </div>
+    <p class="mb-1">{{ notice.message }}</p>
+    {% if notice.expiry_date %}<small class="text-muted">Valid until: {{ notice.expiry_date }}</small>{% endif %}
+  </div>
+  {% empty %}
+  <p class="text-muted">No active notices at this time.</p>
+  {% endfor %}
+</div>
+{% endblock %}

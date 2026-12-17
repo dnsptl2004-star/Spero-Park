@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<a href="{% url 'park:event_list' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Events</a>
+<div class="card">
+  {% if event.image %}
+    <img src="{{ event.image.url }}" class="card-img-top" style="max-height:380px;object-fit:cover;" alt="{{ event.title }}">
+  {% endif %}
+  <div class="card-body">
+    <span class="badge bg-warning text-dark mb-2">{{ event.event_date|date:"M d, Y h:i A" }}</span>
+    <h1 class="h2 fw-bold">{{ event.title }}</h1>
+    <p class="text-muted"><strong>Venue:</strong> {{ event.venue }}</p>
+    <p>{{ event.description }}</p>
+  </div>
+</div>
+{% endblock %}

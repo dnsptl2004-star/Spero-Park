@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register Visit | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h2 fw-bold text-success mb-2">Plan & Register Your Visit</h1>
+    <p class="text-muted small mb-3">No online payment required. You will receive a unique booking code for gate check-in.</p>
+    <div class="card">
+      <div class="card-body">
+        <form method="post" class="needs-validation" novalidate>
+          {% csrf_token %}
+          {{ form.website }}
+          {% for field in form %}
+            {% if field.name != 'website' %}
+              <div class="mb-3">
+                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+          <button type="submit" class="btn btn-park">Confirm Visit Registration</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Park Map & Trails | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Park Map & Trails</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-4">
+    <select name="difficulty" class="form-select">
+      <option value="">All Difficulties</option>
+      {% for val, label in difficulties %}
+        <option value="{{ val }}" {% if selected_difficulty == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button type="submit" class="btn btn-park w-100">Filter</button></div>
+</form>
+<div class="row g-3">
+  {% for trail in trails %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      {% if trail.map_image %}
+        <img src="{{ trail.map_image.url }}" class="card-img-top img-fallback" alt="{{ trail.name }} map"
+             data-lightbox-src="{{ trail.map_image.url }}" data-lightbox-caption="{{ trail.name }}">
+      {% endif %}
+      <div class="card-body">
+        <span class="badge bg-success-subtle text-success mb-2">{{ trail.get_difficulty_display }}</span>
+        <h2 class="h5 card-title">{{ trail.name }} ({{ trail.length_km }} km)</h2>
+        <p class="small text-muted">{{ trail.description }}</p>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No trails published yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6 text-center">
+    <div class="card border-success shadow-sm">
+      <div class="card-body p-4">
+        <span class="badge bg-success mb-2">Registration Confirmed</span>
+        <h1 class="h3 fw-bold">Your Booking Code</h1>
+        <p class="display-6 fw-bold text-success my-3">{{ booking.booking_code }}</p>
+        <p class="mb-1"><strong>Visitor:</strong> {{ booking.visitor_name }}</p>
+        <p class="mb-1"><strong>Visit Date:</strong> {{ booking.visit_date }}</p>
+        <p class="mb-3"><strong>Group Size:</strong> {{ booking.group_size }}</p>
+        <p class="small text-muted">Please show this booking code at the park entry gate.</p>
+        <a href="{% url 'core:home' %}" class="btn btn-park">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

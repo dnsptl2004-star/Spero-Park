@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Server Error | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4 fw-bold text-danger">500</h1>
+  <p class="lead">Something went wrong on our end. Please try again later.</p>
+  <a href="{% url 'core:home' %}" class="btn btn-park">Return Home</a>
+</div>
+{% endblock %}

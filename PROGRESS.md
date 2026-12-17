@@ -9,8 +9,8 @@
 - [x] **Phase 1: Discovery Documents (`docs/`)** — Done: created 6 discovery docs (scope, audit, migration map, open questions, sitemap, ER diagram)
 - [x] **Phase 2: Django Project Setup** — Done: venv, Django 5.2, 5 apps, .env, .gitignore, settings.py
 - [x] **Phase 3: Models and Admin** — Done: core, park, visitors models, admin registration, setup_roles, AuditLog signals
-- [ ] **Phase 4: Public Website (Bootstrap 5)** — In Progress
-- [ ] **Phase 5: Staff and Admin Portal** — Pending
+- [x] **Phase 4: Public Website (Bootstrap 5)** — Done: base template, M01-M15 public pages, forms with honeypot, accounts, 404/500
+- [ ] **Phase 5: Staff and Admin Portal** — In Progress
 - [ ] **Phase 6: Data Import (`import_content`)** — Pending
 - [ ] **Phase 7: Seed Data (`seed_demo`)** — Pending
 - [ ] **Phase 8: Testing and Security** — Pending

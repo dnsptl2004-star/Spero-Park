@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Gallery | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Photo Gallery</h1>
+{% for album in albums %}
+  <div class="mb-4">
+    <h2 class="h4 fw-bold">{{ album.title }}</h2>
+    {% if album.description %}<p class="text-muted small">{{ album.description }}</p>{% endif %}
+    <div class="row g-3">
+      {% for img in album.images.all %}
+      <div class="col-6 col-md-3">
+        <img src="{{ img.image.url }}" alt="{{ img.caption|default:album.title }}"
+             class="img-fluid rounded shadow-sm img-fallback w-100"
+             data-lightbox-src="{{ img.image.url }}"
+             data-lightbox-caption="{{ img.caption|default:album.title }}">
+      </div>
+      {% empty %}
+      <p class="text-muted small">No photos in this album yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">No gallery albums published yet.</p>
+{% endfor %}
+{% endblock %}

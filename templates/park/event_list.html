@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Events | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Park Events</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-9"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search events..."></div>
+  <div class="col-md-3"><button type="submit" class="btn btn-park w-100">Search</button></div>
+</form>
+<div class="row g-3">
+  {% for ev in page_obj %}
+  <div class="col-md-4">
+    <div class="card h-100 card-hover">
+      <div class="card-body">
+        <span class="badge bg-warning text-dark mb-2">{{ ev.event_date|date:"M d, Y h:i A" }}</span>
+        <h2 class="h5 card-title">{{ ev.title }}</h2>
+        <p class="small text-muted mb-2"><strong>Venue:</strong> {{ ev.venue }}</p>
+        <p class="small text-muted">{{ ev.description|truncatewords:18 }}</p>
+        <a href="{% url 'park:event_detail' ev.slug %}" class="btn btn-sm btn-park">Event Details</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No events found.</p>
+  {% endfor %}
+</div>
+{% include "includes/pagination.html" %}
+{% endblock %}

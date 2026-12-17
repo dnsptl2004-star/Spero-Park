@@ -1,0 +1,70 @@
+:root {
+  --park-green: #1e6b3a;
+  --park-green-dark: #144d29;
+  --park-green-light: #e8f5ec;
+  --park-accent: #2e8b57;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f8faf9;
+  color: #1f2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-park {
+  background-color: var(--park-green);
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--park-green-dark), var(--park-accent));
+  color: #ffffff;
+  border-radius: 0.75rem;
+}
+
+.btn-park {
+  background-color: var(--park-green);
+  border-color: var(--park-green);
+  color: #ffffff;
+}
+
+.btn-park:hover,
+.btn-park:focus {
+  background-color: var(--park-green-dark);
+  border-color: var(--park-green-dark);
+  color: #ffffff;
+}
+
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.img-fallback {
+  height: 200px;
+  object-fit: cover;
+  background-color: var(--park-green-light);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+footer.footer-park {
+  background-color: var(--park-green-dark);
+  color: #e5e7eb;
+}

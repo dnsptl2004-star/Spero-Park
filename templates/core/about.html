@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}About | {{ site_settings.park_name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">About {{ site_settings.park_name }}</h1>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h5 fw-bold">Overview</h2>
+        <p>{{ site_settings.about_text }}</p>
+        {% if site_settings.history %}
+          <h2 class="h5 fw-bold mt-3">History</h2>
+          <p>{{ site_settings.history }}</p>
+        {% endif %}
+        {% if site_settings.mission %}
+          <h2 class="h5 fw-bold mt-3">Our Mission</h2>
+          <p>{{ site_settings.mission }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card bg-light">
+      <div class="card-body">
+        <h2 class="h5 fw-bold">Visitor Information</h2>
+        <p class="mb-2"><strong>Timings:</strong><br>{{ site_settings.timings }}</p>
+        <p class="mb-2"><strong>Address:</strong><br>{{ site_settings.address }}</p>
+        <p class="mb-2"><strong>Phone:</strong> {{ site_settings.phone }}</p>
+        <p class="mb-2"><strong>Email:</strong> {{ site_settings.email }}</p>
+        <p class="mb-0"><strong>How to Reach:</strong><br>{{ site_settings.how_to_reach }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
