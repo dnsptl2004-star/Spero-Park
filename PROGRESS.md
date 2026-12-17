@@ -11,8 +11,8 @@
 - [x] **Phase 3: Models and Admin** — Done: core, park, visitors models, admin registration, setup_roles, AuditLog signals
 - [x] **Phase 4: Public Website (Bootstrap 5)** — Done: base template, M01-M15 public pages, forms with honeypot, accounts, 404/500
 - [x] **Phase 5: Staff and Admin Portal** — Done: dashboard with Chart.js, enquiry inbox, gate check-in, CRUD, reports/CSV, settings, audit log
-- [ ] **Phase 6: Data Import (`import_content`)** — In Progress
-- [ ] **Phase 7: Seed Data (`seed_demo`)** — Pending
+- [x] **Phase 6: Data Import (`import_content`)** — Done: management command with dry-run & error report, sample CSVs, migration-howto.md
+- [ ] **Phase 7: Seed Data (`seed_demo`)** — In Progress
 - [ ] **Phase 8: Testing and Security** — Pending
 - [ ] **Phase 9: Final Delivery** — Pending
 
