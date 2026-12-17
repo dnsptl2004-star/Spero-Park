@@ -1,0 +1,20 @@
+# Spero Park Connect – Project Progress
+
+**Project:** Spero Park Connect – Park and Visitor Management System  
+**Workspace:** `c:\Users\dnspt\OneDrive\Desktop\Spero Park` (`D:\SperoParkConnect` was not writable in sandbox)  
+**Duration:** 01/12/2026 to 15/04/2027 (Week 1 Discovery + Working MVP)
+
+## Phases Checklist
+
+- [x] **Phase 1: Discovery Documents (`docs/`)** — Done: created 6 discovery docs (scope, audit, migration map, open questions, sitemap, ER diagram)
+- [ ] **Phase 2: Django Project Setup** — In Progress
+- [ ] **Phase 3: Models and Admin** — Pending
+- [ ] **Phase 4: Public Website (Bootstrap 5)** — Pending
+- [ ] **Phase 5: Staff and Admin Portal** — Pending
+- [ ] **Phase 6: Data Import (`import_content`)** — Pending
+- [ ] **Phase 7: Seed Data (`seed_demo`)** — Pending
+- [ ] **Phase 8: Testing and Security** — Pending
+- [ ] **Phase 9: Final Delivery** — Pending
+
+## Known Issues
+- `D:\SperoParkConnect` is outside the active sandbox workspace; project is built in `c:\Users\dnspt\OneDrive\Desktop\Spero Park`.
