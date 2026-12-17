@@ -7,7 +7,7 @@
 
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background-color: #f8faf9;
+  background-color: #f4f8f5;
   color: #1f2937;
   min-height: 100vh;
   display: flex;
@@ -19,13 +19,19 @@ main {
 }
 
 .navbar-park {
-  background-color: var(--park-green);
+  background: linear-gradient(90deg, var(--park-green-dark), var(--park-green));
+}
+
+.navbar-park .nav-link.active {
+  font-weight: 600;
+  color: #ffd166 !important;
 }
 
 .hero-banner {
-  background: linear-gradient(135deg, var(--park-green-dark), var(--park-accent));
+  background: linear-gradient(135deg, var(--park-green-dark) 0%, var(--park-accent) 100%);
   color: #ffffff;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(20, 77, 41, 0.18);
 }
 
 .btn-park {
@@ -41,13 +47,18 @@ main {
   color: #ffffff;
 }
 
+.card {
+  border: 1px solid rgba(30, 107, 58, 0.1);
+  border-radius: 0.75rem;
+}
+
 .card-hover {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
 }
 
 .img-fallback {
@@ -62,6 +73,14 @@ main {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+#backToTopBtn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: none;
+  z-index: 1030;
 }
 
 footer.footer-park {

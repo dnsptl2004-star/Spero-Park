@@ -1,6 +1,14 @@
-// Vanilla JS for form validation hints, image lightbox, and live search
+// Vanilla JS for form validation, image lightbox, live search, active nav, and back-to-top
 document.addEventListener('DOMContentLoaded', () => {
-  // Bootstrap-style client-side validation hints
+  // Highlight active navbar link
+  const currentPath = window.location.pathname;
+  document.querySelectorAll('.navbar-nav .nav-link').forEach((link) => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active');
+    }
+  });
+
+  // Bootstrap client-side validation hints
   document.querySelectorAll('form.needs-validation').forEach((form) => {
     form.addEventListener('submit', (event) => {
       if (!form.checkValidity()) {
@@ -37,6 +45,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = item.textContent.toLowerCase();
         item.style.display = text.includes(q) ? '' : 'none';
       });
+    });
+  }
+
+  // Back to top button
+  const topBtn = document.getElementById('backToTopBtn');
+  if (topBtn) {
+    window.addEventListener('scroll', () => {
+      topBtn.style.display = window.scrollY > 300 ? 'inline-flex' : 'none';
+    });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 });
