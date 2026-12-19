@@ -37,7 +37,10 @@
             {% csrf_token %}<button class="btn btn-sm btn-outline-success">Confirm</button>
           </form>
           <form method="post" action="{% url 'accounts:booking_status' 'ticket' b.pk 'Cancelled' %}" class="d-inline">
-            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+            {% csrf_token %}<button class="btn btn-sm btn-outline-warning">Cancel</button>
+          </form>
+          <form method="post" action="{% url 'accounts:booking_delete' 'ticket' b.pk %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button>
           </form>
         </td>
       </tr>
@@ -66,7 +69,10 @@
             {% csrf_token %}<button class="btn btn-sm btn-outline-success">Confirm</button>
           </form>
           <form method="post" action="{% url 'accounts:booking_status' 'activity' b.pk 'Cancelled' %}" class="d-inline">
-            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+            {% csrf_token %}<button class="btn btn-sm btn-outline-warning">Cancel</button>
+          </form>
+          <form method="post" action="{% url 'accounts:booking_delete' 'activity' b.pk %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button>
           </form>
         </td>
       </tr>

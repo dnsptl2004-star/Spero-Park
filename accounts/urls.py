@@ -39,6 +39,7 @@ urlpatterns = [
     # Admin Dashboard & Management
     path('dashboard/', views.dashboard, name='dashboard'),
     path('bookings/', views.manage_bookings, name='manage_bookings'),
+    path('bookings/<str:kind>/<int:pk>/delete/', views.booking_delete, name='booking_delete'),
     path('bookings/<str:kind>/<int:pk>/<str:new_status>/', views.booking_status, name='booking_status'),
     path('users/', views.manage_users, name='manage_users'),
     path('users/<int:pk>/toggle/', views.toggle_user_active, name='toggle_user_active'),

@@ -142,6 +142,18 @@ def booking_status(request, kind, pk, new_status):
 
 
 @login_required
+def booking_delete(request, kind, pk):
+    _require_admin(request.user)
+    model_cls = TicketBooking if kind == 'ticket' else ActivityBooking
+    booking = get_object_or_404(model_cls, pk=pk)
+    if request.method == 'POST':
+        code = booking.booking_code
+        booking.delete()
+        messages.success(request, f'Booking {code} removed.')
+    return redirect('accounts:manage_bookings')
+
+
+@login_required
 def manage_users(request):
     _require_admin(request.user)
     users = User.objects.all().order_by('-date_joined')
