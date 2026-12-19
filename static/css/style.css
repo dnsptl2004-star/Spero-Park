@@ -229,3 +229,46 @@ footer.footer-park a:hover {
   padding: 1.75rem 1.5rem;
   text-align: center;
 }
+
+/* Badges, Alerts & Accordions */
+.badge {
+  font-weight: 600;
+  padding: 0.4em 0.7em;
+  border-radius: 0.45rem;
+}
+
+.alert {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.04);
+}
+
+.accordion-item {
+  border: 1px solid var(--border-soft);
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--park-green-light);
+  color: var(--park-green-dark);
+  font-weight: 600;
+}
+
+/* Subtle page fade-in */
+main {
+  animation: fadeInPage 0.25s ease-out;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Print-friendly booking confirmation */
+@media print {
+  nav, footer, .btn {
+    display: none !important;
+  }
+}
