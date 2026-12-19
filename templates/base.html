@@ -20,14 +20,20 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'park:facility_list' %}">Facilities</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'park:attraction_list' %}">Attractions</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'park:activity_list' %}">Activities</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'park:event_list' %}">Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'park:trail_list' %}">Trails</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'park:gallery_list' %}">Gallery</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'park:notice_list' %}">Notices</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'park:faq_list' %}">FAQ</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Explore</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'park:facility_list' %}">Facilities</a></li>
+              <li><a class="dropdown-item" href="{% url 'park:trail_list' %}">Park Map & Trails</a></li>
+              <li><a class="dropdown-item" href="{% url 'park:gallery_list' %}">Photo Gallery</a></li>
+              <li><a class="dropdown-item" href="{% url 'park:notice_list' %}">Notices & Alerts</a></li>
+              <li><a class="dropdown-item" href="{% url 'park:service_list' %}">Visitor Services</a></li>
+              <li><a class="dropdown-item" href="{% url 'park:faq_list' %}">FAQ</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link" href="{% url 'visitors:enquiry_create' %}">Contact</a></li>
         </ul>
         <div class="d-flex align-items-center gap-2">
