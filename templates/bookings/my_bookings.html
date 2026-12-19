@@ -20,15 +20,15 @@
         <td><span class="badge bg-{% if b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{{ b.payment_status }}</span></td>
         <td><span class="badge bg-{% if b.status == 'Confirmed' %}success{% elif b.status == 'Cancelled' %}danger{% else %}warning text-dark{% endif %}">{{ b.status }}</span></td>
         <td>
-          {% if b.status == 'Confirmed' %}
+          {% if b.status != 'Cancelled' and b.payment_status == 'Pending' %}
+            <a href="{% url 'bookings:test_payment' 'ticket' b.booking_code %}" class="btn btn-sm btn-park">Complete Payment & Get Ticket</a>
+          {% elif b.status == 'Confirmed' %}
             <a href="{% url 'bookings:confirmation' 'ticket' b.booking_code %}" class="btn btn-sm btn-outline-success">View Ticket</a>
-          {% elif b.status == 'Pending' %}
-            {% if b.payment_status == 'Pending' %}
-              <a href="{% url 'bookings:test_payment' 'ticket' b.booking_code %}" class="btn btn-sm btn-park">Complete Payment & Get Ticket</a>
-            {% endif %}
-            <form method="post" action="{% url 'bookings:cancel_ticket' b.pk %}" class="d-inline">
-              {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
-            </form>
+          {% endif %}
+          {% if b.status == 'Pending' %}
+          <form method="post" action="{% url 'bookings:cancel_ticket' b.pk %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
           {% endif %}
         </td>
       </tr>
@@ -52,15 +52,15 @@
         <td><span class="badge bg-{% if b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{{ b.payment_status }}</span></td>
         <td><span class="badge bg-{% if b.status == 'Confirmed' %}success{% elif b.status == 'Cancelled' %}danger{% else %}warning text-dark{% endif %}">{{ b.status }}</span></td>
         <td>
-          {% if b.status == 'Confirmed' %}
+          {% if b.status != 'Cancelled' and b.payment_status == 'Pending' %}
+            <a href="{% url 'bookings:test_payment' 'activity' b.booking_code %}" class="btn btn-sm btn-park">Complete Payment & Get Ticket</a>
+          {% elif b.status == 'Confirmed' %}
             <a href="{% url 'bookings:confirmation' 'activity' b.booking_code %}" class="btn btn-sm btn-outline-success">View Ticket</a>
-          {% elif b.status == 'Pending' %}
-            {% if b.payment_status == 'Pending' %}
-              <a href="{% url 'bookings:test_payment' 'activity' b.booking_code %}" class="btn btn-sm btn-park">Complete Payment & Get Ticket</a>
-            {% endif %}
-            <form method="post" action="{% url 'bookings:cancel_activity' b.pk %}" class="d-inline">
-              {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
-            </form>
+          {% endif %}
+          {% if b.status == 'Pending' %}
+          <form method="post" action="{% url 'bookings:cancel_activity' b.pk %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
           {% endif %}
         </td>
       </tr>
