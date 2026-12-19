@@ -1,4 +1,5 @@
 import io
+import os
 from datetime import timedelta
 from PIL import Image, ImageDraw
 from django.contrib.auth.models import User
@@ -45,7 +46,7 @@ class Command(BaseCommand):
                 name=f'Park Facility {i}',
                 defaults={'description': f'Clean and accessible park facility #{i}.'},
             )
-            if not fac.image:
+            if not fac.image or not os.path.exists(fac.image.path):
                 fac.image.save(f'facility_{i}.png', _make_image(fac.name, (34, 102, 68)), save=True)
 
         for i in range(1, 6):
@@ -53,7 +54,7 @@ class Command(BaseCommand):
                 name=f'Spero Attraction {i}',
                 defaults={'description': f'Scenic attraction #{i} inside Spero Park.', 'location_note': f'Zone {i}'},
             )
-            if not att.image:
+            if not att.image or not os.path.exists(att.image.path):
                 att.image.save(f'attraction_{i}.png', _make_image(att.name, (27, 94, 52)), save=True)
 
         for i, (name, price) in enumerate(
@@ -75,7 +76,7 @@ class Command(BaseCommand):
                     'age_limit': 'All ages' if i % 2 else '8+ years',
                 },
             )
-            if not act.image:
+            if not act.image or not os.path.exists(act.image.path):
                 act.image.save(f'activity_{i}.png', _make_image(act.name, (46, 139, 87)), save=True)
 
         if not GalleryImage.objects.exists():
