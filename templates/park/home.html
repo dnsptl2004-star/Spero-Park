@@ -6,10 +6,26 @@
   <h1 class="display-5 fw-bold mb-2">Welcome to {{ park_info.name }}</h1>
   <p class="lead mb-4">{{ park_info.description }}</p>
   <div class="d-flex flex-wrap gap-2">
-    <a href="{% url 'park:attraction_list' %}" class="btn btn-warning px-4">Explore Attractions</a>
+    <a href="{% url 'bookings:book_now' %}" class="btn btn-warning px-4">Book Now</a>
+    <a href="{% url 'park:attraction_list' %}" class="btn btn-outline-light px-4">Explore Attractions</a>
     <a href="{% url 'visitors:enquiry_create' %}" class="btn btn-outline-light px-4">Contact Us</a>
   </div>
 </section>
+
+{% if events %}
+<h2 class="h4 section-heading mb-3"><i class="bi bi-megaphone text-warning"></i> Announcements & Events</h2>
+<div class="row g-3 mb-4">
+  {% for ev in events %}
+  <div class="col-md-4">
+    <div class="alert alert-warning h-100 mb-0">
+      <div class="fw-bold">{{ ev.title }}</div>
+      <div class="small text-muted mb-1">{{ ev.date }}</div>
+      <div class="small">{{ ev.description|truncatewords:20 }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
 
 <h2 class="h4 section-heading mb-3"><i class="bi bi-stars text-success"></i> Featured Attractions</h2>
 <div class="row g-3 mb-4">

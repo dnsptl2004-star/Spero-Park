@@ -1,29 +1,159 @@
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.core.exceptions import PermissionDenied
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
-from park.forms import ActivityForm, AttractionForm, FacilityForm, ParkInfoForm
-from park.models import Activity, Attraction, Facility, ParkInfo
+from django.utils import timezone
+from bookings.models import ActivityBooking, TicketBooking
+from park.forms import (
+    ActivityForm,
+    AttractionForm,
+    EventForm,
+    FacilityForm,
+    GalleryImageForm,
+    ParkInfoForm,
+)
+from park.models import Activity, Attraction, Event, Facility, GalleryImage, ParkInfo, Review
 from visitors.models import Enquiry
+from .forms import ProfileForm, RegisterForm
+from .models import Profile
+
+
+def _require_admin(user):
+    """Raise 403 if user is not an Admin (is_staff)."""
+    if not user.is_staff:
+        raise PermissionDenied('Admin access required.')
+
+
+def register_view(request):
+    """Visitor registration page."""
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.first_name = form.cleaned_data['full_name']
+            user.email = form.cleaned_data['email']
+            user.save()
+            Profile.objects.create(user=user, phone=form.cleaned_data.get('phone', ''))
+            login(request, user)
+            messages.success(request, 'Account created! Welcome to Spero Park.')
+            return redirect('park:home')
+    else:
+        form = RegisterForm()
+    return render(request, 'accounts/register.html', {'form': form})
 
 
 @login_required
+def profile_view(request):
+    """View and edit logged-in user's name, email, and phone."""
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    if request.method == 'POST':
+        form = ProfileForm(request.POST)
+        if form.is_valid():
+            request.user.first_name = form.cleaned_data['full_name']
+            request.user.email = form.cleaned_data['email']
+            request.user.save()
+            profile.phone = form.cleaned_data['phone']
+            profile.save()
+            messages.success(request, 'Profile updated.')
+            return redirect('accounts:profile')
+    else:
+        form = ProfileForm(
+            initial={
+                'full_name': request.user.first_name,
+                'email': request.user.email,
+                'phone': profile.phone,
+            }
+        )
+    return render(request, 'accounts/profile.html', {'form': form})
+
+
+# --- Admin Views (login_required + is_staff) ---
+@login_required
 def dashboard(request):
-    """Simple admin dashboard showing counts."""
+    _require_admin(request.user)
+    today = timezone.localdate()
+    bookings_today = (
+        TicketBooking.objects.filter(visit_date=today).count()
+        + ActivityBooking.objects.filter(date=today).count()
+    )
+    pending_bookings = (
+        TicketBooking.objects.filter(status='Pending').count()
+        + ActivityBooking.objects.filter(status='Pending').count()
+    )
     return render(
         request,
         'accounts/dashboard.html',
         {
-            'facility_count': Facility.objects.count(),
-            'attraction_count': Attraction.objects.count(),
-            'activity_count': Activity.objects.count(),
-            'new_enquiry_count': Enquiry.objects.filter(status='new').count(),
+            'total_users': User.objects.count(),
+            'bookings_today': bookings_today,
+            'pending_bookings': pending_bookings,
+            'new_enquiries': Enquiry.objects.filter(status='new').count(),
+            'total_activities': Activity.objects.count(),
         },
     )
 
 
 @login_required
+def manage_bookings(request):
+    _require_admin(request.user)
+    status = request.GET.get('status', '').strip()
+    date_filter = request.GET.get('date', '').strip()
+    tickets = TicketBooking.objects.select_related('user').all()
+    activities = ActivityBooking.objects.select_related('user', 'activity').all()
+    if status:
+        tickets = tickets.filter(status=status)
+        activities = activities.filter(status=status)
+    if date_filter:
+        tickets = tickets.filter(visit_date=date_filter)
+        activities = activities.filter(date=date_filter)
+    return render(
+        request,
+        'accounts/manage_bookings.html',
+        {
+            'tickets': tickets,
+            'activities': activities,
+            'selected_status': status,
+            'selected_date': date_filter,
+        },
+    )
+
+
+@login_required
+def booking_status(request, kind, pk, new_status):
+    _require_admin(request.user)
+    model_cls = TicketBooking if kind == 'ticket' else ActivityBooking
+    booking = get_object_or_404(model_cls, pk=pk)
+    if request.method == 'POST' and new_status in ('Confirmed', 'Cancelled'):
+        booking.status = new_status
+        booking.save()
+        messages.success(request, f'Booking {booking.booking_code} marked as {new_status}.')
+    return redirect('accounts:manage_bookings')
+
+
+@login_required
+def manage_users(request):
+    _require_admin(request.user)
+    users = User.objects.all().order_by('-date_joined')
+    return render(request, 'accounts/manage_users.html', {'users': users})
+
+
+@login_required
+def toggle_user_active(request, pk):
+    _require_admin(request.user)
+    target = get_object_or_404(User, pk=pk)
+    if request.method == 'POST' and target != request.user:
+        target.is_active = not target.is_active
+        target.save()
+        messages.success(request, f'User {target.username} is now {"Active" if target.is_active else "Inactive"}.')
+    return redirect('accounts:manage_users')
+
+
+@login_required
 def park_info_edit(request):
-    """Edit general Park Information."""
+    _require_admin(request.user)
     info = ParkInfo.get_solo()
     if request.method == 'POST':
         form = ParkInfoForm(request.POST, instance=info)
@@ -36,16 +166,18 @@ def park_info_edit(request):
     return render(request, 'accounts/form.html', {'form': form, 'title': 'Edit Park Information'})
 
 
-# --- Generic CRUD helpers for Facility, Attraction, Activity ---
 CRUD_MODELS = {
     'facility': (Facility, FacilityForm, 'Facilities'),
     'attraction': (Attraction, AttractionForm, 'Attractions'),
     'activity': (Activity, ActivityForm, 'Activities'),
+    'event': (Event, EventForm, 'Events'),
+    'gallery': (GalleryImage, GalleryImageForm, 'Gallery'),
 }
 
 
 @login_required
 def item_list(request, model_key):
+    _require_admin(request.user)
     model_cls, _, title = CRUD_MODELS[model_key]
     items = model_cls.objects.all()
     return render(request, 'accounts/item_list.html', {'items': items, 'model_key': model_key, 'title': title})
@@ -53,6 +185,7 @@ def item_list(request, model_key):
 
 @login_required
 def item_save(request, model_key, pk=None):
+    _require_admin(request.user)
     model_cls, form_cls, title = CRUD_MODELS[model_key]
     instance = get_object_or_404(model_cls, pk=pk) if pk else None
     if request.method == 'POST':
@@ -69,24 +202,26 @@ def item_save(request, model_key, pk=None):
 
 @login_required
 def item_delete(request, model_key, pk):
-    model_cls, _, title = CRUD_MODELS[model_key]
+    _require_admin(request.user)
+    model_cls, _, _ = CRUD_MODELS[model_key]
     instance = get_object_or_404(model_cls, pk=pk)
     if request.method == 'POST':
         instance.delete()
-        messages.success(request, f'{title} item deleted.')
+        messages.success(request, 'Item deleted.')
         return redirect('accounts:item_list', model_key=model_key)
     return render(request, 'accounts/confirm_delete.html', {'instance': instance, 'model_key': model_key})
 
 
-# --- Enquiries management ---
 @login_required
 def enquiry_list(request):
+    _require_admin(request.user)
     enquiries = Enquiry.objects.all()
     return render(request, 'accounts/enquiry_list.html', {'enquiries': enquiries})
 
 
 @login_required
 def enquiry_mark(request, pk, status):
+    _require_admin(request.user)
     enquiry = get_object_or_404(Enquiry, pk=pk)
     if request.method == 'POST' and status in ('read', 'replied'):
         enquiry.status = status
@@ -97,8 +232,39 @@ def enquiry_mark(request, pk, status):
 
 @login_required
 def enquiry_delete(request, pk):
+    _require_admin(request.user)
     enquiry = get_object_or_404(Enquiry, pk=pk)
     if request.method == 'POST':
         enquiry.delete()
         messages.success(request, 'Enquiry deleted.')
     return redirect('accounts:enquiry_list')
+
+
+@login_required
+def moderate_reviews(request):
+    _require_admin(request.user)
+    reviews = Review.objects.select_related('user', 'activity', 'attraction').all()
+    return render(request, 'accounts/moderate_reviews.html', {'reviews': reviews})
+
+
+@login_required
+def toggle_review(request, pk):
+    _require_admin(request.user)
+    rev = get_object_or_404(Review, pk=pk)
+    if request.method == 'POST':
+        rev.is_visible = not rev.is_visible
+        rev.save()
+        messages.success(request, 'Review visibility updated.')
+    return redirect('accounts:moderate_reviews')
+
+
+@login_required
+def reports(request):
+    _require_admin(request.user)
+    tickets_by_day = TicketBooking.objects.values('visit_date').annotate(count=Count('id')).order_by('-visit_date')
+    activities_report = ActivityBooking.objects.values('activity__name').annotate(count=Count('id')).order_by('-count')
+    return render(
+        request,
+        'accounts/reports.html',
+        {'tickets_by_day': tickets_by_day, 'activities_report': activities_report},
+    )

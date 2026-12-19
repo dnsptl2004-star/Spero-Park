@@ -8,5 +8,6 @@ urlpatterns = [
     path('', include('park.urls')),
     path('visitors/', include('visitors.urls')),
     path('accounts/', include('accounts.urls')),
+    path('bookings/', include('bookings.urls')),
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
 ]

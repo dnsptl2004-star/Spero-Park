@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Gallery | {{ park_info.name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Park Photo Gallery</h1>
+<div class="row g-3">
+  {% for photo in photos %}
+  <div class="col-6 col-md-3">
+    <div class="card h-100">
+      <img src="{{ photo.image.url }}" class="card-img-top img-fallback" alt="{{ photo.title }}">
+      <div class="card-body py-2"><p class="small fw-semibold mb-0">{{ photo.title }}</p></div>
+    </div>
+  </div>
+  {% empty %}<p class="text-muted">No photos uploaded yet.</p>{% endfor %}
+</div>
+{% endblock %}

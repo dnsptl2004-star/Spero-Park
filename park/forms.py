@@ -1,5 +1,5 @@
 from django import forms
-from .models import Activity, Attraction, Facility, ParkInfo
+from .models import Activity, Attraction, Event, Facility, GalleryImage, ParkInfo, Review
 
 
 class _BootstrapMixin:
@@ -16,7 +16,7 @@ class _BootstrapMixin:
 class ParkInfoForm(_BootstrapMixin, forms.ModelForm):
     class Meta:
         model = ParkInfo
-        fields = ['name', 'description', 'address', 'phone', 'email', 'opening_hours']
+        fields = ['name', 'description', 'address', 'phone', 'email', 'opening_hours', 'adult_price', 'child_price']
 
 
 class FacilityForm(_BootstrapMixin, forms.ModelForm):
@@ -35,3 +35,26 @@ class ActivityForm(_BootstrapMixin, forms.ModelForm):
     class Meta:
         model = Activity
         fields = ['name', 'description', 'image', 'timing', 'price', 'age_limit', 'is_active']
+
+
+class EventForm(_BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = Event
+        fields = ['title', 'description', 'date', 'is_active']
+        widgets = {'date': forms.DateInput(attrs={'type': 'date'})}
+
+
+class GalleryImageForm(_BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = GalleryImage
+        fields = ['title', 'image']
+
+
+class ReviewForm(_BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = Review
+        fields = ['rating', 'comment']
+        widgets = {
+            'rating': forms.Select(choices=[(i, f'{i} Star{"s" if i > 1 else ""}') for i in range(5, 0, -1)]),
+            'comment': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Share your experience...'}),
+        }

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}FAQ | {{ park_info.name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Frequently Asked Questions</h1>
+<div class="accordion" id="faqAccordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">What are the park opening hours?</button></h2>
+    <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">{{ park_info.opening_hours }}</div></div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Do I need to pay online for bookings?</button></h2>
+    <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">No online payment is required. Please pay at the park entrance using your booking code.</div></div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Can I cancel my booking?</button></h2>
+    <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes, you can cancel any booking from My Bookings while its status is still Pending.</div></div>
+  </div>
+</div>
+{% endblock %}

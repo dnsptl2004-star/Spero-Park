@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Book Activity | {{ park_info.name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h1 class="h3 fw-bold text-success mb-2">Book an Activity</h1>
+    <p class="small text-muted">Total price is calculated automatically. Pay at the park entrance.</p>
+    <div class="card"><div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors|striptags }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-park w-100">Confirm Activity Booking</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

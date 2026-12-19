@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings | Admin{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 fw-bold text-success mb-0">Manage Bookings</h1>
+  <a href="{% url 'accounts:dashboard' %}" class="btn btn-sm btn-outline-secondary">Back</a>
+</div>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-3">
+    <select name="status" class="form-select">
+      <option value="">All Statuses</option>
+      <option value="Pending" {% if selected_status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="Confirmed" {% if selected_status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+      <option value="Cancelled" {% if selected_status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+    </select>
+  </div>
+  <div class="col-md-3"><input type="date" name="date" value="{{ selected_date }}" class="form-control"></div>
+  <div class="col-md-2"><button type="submit" class="btn btn-park w-100">Filter</button></div>
+</form>
+
+<h2 class="h5 fw-bold mb-2">Park Entry Tickets</h2>
+<div class="table-responsive mb-4">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Code</th><th>User</th><th>Date</th><th>People</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for b in tickets %}
+      <tr>
+        <td class="fw-bold">{{ b.booking_code }}</td>
+        <td>{{ b.user.username }}</td>
+        <td>{{ b.visit_date }}</td>
+        <td>{{ b.adults }}A, {{ b.children }}C</td>
+        <td>Rs. {{ b.total_price }}</td>
+        <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+        <td>
+          <form method="post" action="{% url 'accounts:booking_status' 'ticket' b.pk 'Confirmed' %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-success">Confirm</button>
+          </form>
+          <form method="post" action="{% url 'accounts:booking_status' 'ticket' b.pk 'Cancelled' %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="7" class="text-muted">No ticket bookings.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2 class="h5 fw-bold mb-2">Activity Bookings</h2>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Code</th><th>User</th><th>Activity</th><th>Date & Slot</th><th>People</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for b in activities %}
+      <tr>
+        <td class="fw-bold">{{ b.booking_code }}</td>
+        <td>{{ b.user.username }}</td>
+        <td>{{ b.activity.name }}</td>
+        <td>{{ b.date }} ({{ b.time_slot }})</td>
+        <td>{{ b.people }}</td>
+        <td>Rs. {{ b.total_price }}</td>
+        <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+        <td>
+          <form method="post" action="{% url 'accounts:booking_status' 'activity' b.pk 'Confirmed' %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-success">Confirm</button>
+          </form>
+          <form method="post" action="{% url 'accounts:booking_status' 'activity' b.pk 'Cancelled' %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="8" class="text-muted">No activity bookings.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

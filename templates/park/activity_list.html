@@ -2,6 +2,10 @@
 {% block title %}Activities | {{ park_info.name }}{% endblock %}
 {% block content %}
 <h1 class="h2 fw-bold text-success mb-3">Park Activities</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-6"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search activities..."></div>
+  <div class="col-md-2"><button type="submit" class="btn btn-park w-100">Search</button></div>
+</form>
 <div class="row g-3">
   {% for act in activities %}
   <div class="col-md-4">

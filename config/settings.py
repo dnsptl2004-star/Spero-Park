@@ -22,10 +22,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # 3 simple project apps
+    # Project apps
     'accounts',
     'park',
     'visitors',
+    'bookings',
 ]
 
 MIDDLEWARE = [
@@ -85,8 +86,10 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = 'accounts:login'
-LOGIN_REDIRECT_URL = 'accounts:dashboard'
+LOGIN_REDIRECT_URL = 'park:home'
 LOGOUT_REDIRECT_URL = 'park:home'
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 MESSAGE_TAGS = {
     messages.DEBUG: 'secondary',

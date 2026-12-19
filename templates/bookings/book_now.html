@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Book Now | {{ park_info.name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Book Your Visit</h1>
+<p class="text-muted">No online payment required. Pay at the park entrance.</p>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100 card-hover"><div class="card-body">
+      <h2 class="h4 fw-bold">Park Entry Ticket</h2>
+      <p class="small text-muted">Adult: Rs. {{ park_info.adult_price }} | Child: Rs. {{ park_info.child_price }}</p>
+      <a href="{% url 'bookings:book_ticket' %}" class="btn btn-park">Book Entry Ticket</a>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 card-hover"><div class="card-body">
+      <h2 class="h4 fw-bold">Activity Booking</h2>
+      <p class="small text-muted">Reserve a time slot for boating, cycling, or guided walks.</p>
+      <a href="{% url 'bookings:book_activity' %}" class="btn btn-park">Book an Activity</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

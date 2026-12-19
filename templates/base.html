@@ -22,18 +22,26 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'park:facility_list' %}">Facilities</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'park:attraction_list' %}">Attractions</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'park:activity_list' %}">Activities</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'park:services' %}">Visitor Info</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'bookings:book_now' %}">Book Now</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'park:gallery_list' %}">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'park:event_list' %}">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'park:faq' %}">FAQ</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'visitors:enquiry_create' %}">Contact</a></li>
         </ul>
         <div class="d-flex align-items-center gap-2">
           {% if user.is_authenticated %}
-            <a class="btn btn-warning btn-sm" href="{% url 'accounts:dashboard' %}">Admin Dashboard</a>
+            {% if user.is_staff %}
+              <a class="btn btn-warning btn-sm" href="{% url 'accounts:dashboard' %}">Admin Dashboard</a>
+            {% endif %}
+            <a class="btn btn-outline-light btn-sm" href="{% url 'bookings:my_bookings' %}">My Bookings</a>
+            <a class="btn btn-outline-light btn-sm" href="{% url 'accounts:profile' %}">My Profile</a>
             <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
               {% csrf_token %}
-              <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+              <button type="submit" class="btn btn-light btn-sm">Logout</button>
             </form>
           {% else %}
-            <a class="btn btn-outline-light btn-sm" href="{% url 'accounts:login' %}">Admin Login</a>
+            <a class="btn btn-outline-light btn-sm" href="{% url 'accounts:login' %}">Login</a>
+            <a class="btn btn-warning btn-sm" href="{% url 'accounts:register' %}">Register</a>
           {% endif %}
         </div>
       </div>

@@ -1,3 +1,5 @@
+from django.contrib.auth.models import User
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -11,6 +13,8 @@ class ParkInfo(models.Model):
     phone = models.CharField(max_length=40, default='+91 98765 43210')
     email = models.EmailField(default='info@speropark.example.com')
     opening_hours = models.CharField(max_length=150, default='6:00 AM - 8:00 PM (Daily)')
+    adult_price = models.DecimalField(max_digits=8, decimal_places=2, default=100.00)
+    child_price = models.DecimalField(max_digits=8, decimal_places=2, default=50.00)
 
     class Meta:
         verbose_name = 'Park Information'
@@ -72,3 +76,48 @@ class Activity(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Event(models.Model):
+    """Events and announcements shown on the Home page and Events page."""
+    title = models.CharField(max_length=180)
+    description = models.TextField()
+    date = models.DateField()
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['date']
+
+    def __str__(self):
+        return self.title
+
+
+class GalleryImage(models.Model):
+    """Park photos uploaded by admin."""
+    title = models.CharField(max_length=150)
+    image = models.ImageField(upload_to='gallery/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-uploaded_at']
+
+    def __str__(self):
+        return self.title
+
+
+class Review(models.Model):
+    """Visitor rating (1-5) and comment on an activity or attraction."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews')
+    activity = models.ForeignKey(Activity, on_delete=models.CASCADE, null=True, blank=True, related_name='reviews')
+    attraction = models.ForeignKey(Attraction, on_delete=models.CASCADE, null=True, blank=True, related_name='reviews')
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    comment = models.TextField()
+    is_visible = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        target = self.activity or self.attraction
+        return f'{self.user.username} - {target} ({self.rating}/5)'

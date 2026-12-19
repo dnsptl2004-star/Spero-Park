@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My Bookings | {{ park_info.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h2 fw-bold text-success mb-0">My Bookings</h1>
+  <a href="{% url 'bookings:book_now' %}" class="btn btn-park btn-sm">+ New Booking</a>
+</div>
+
+<h2 class="h5 fw-bold mb-2">Park Entry Tickets</h2>
+<div class="table-responsive mb-4">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Code</th><th>Visit Date</th><th>People</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for b in tickets %}
+      <tr>
+        <td class="fw-bold"><a href="{% url 'bookings:confirmation' 'ticket' b.booking_code %}">{{ b.booking_code }}</a></td>
+        <td>{{ b.visit_date }}</td>
+        <td>{{ b.adults }} Adults, {{ b.children }} Children</td>
+        <td>Rs. {{ b.total_price }}</td>
+        <td><span class="badge bg-{% if b.status == 'Confirmed' %}success{% elif b.status == 'Cancelled' %}danger{% else %}warning text-dark{% endif %}">{{ b.status }}</span></td>
+        <td>
+          {% if b.status == 'Pending' %}
+          <form method="post" action="{% url 'bookings:cancel_ticket' b.pk %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="6" class="text-muted">No ticket bookings yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2 class="h5 fw-bold mb-2">Activity Bookings</h2>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Code</th><th>Activity</th><th>Date & Slot</th><th>People</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for b in activities %}
+      <tr>
+        <td class="fw-bold"><a href="{% url 'bookings:confirmation' 'activity' b.booking_code %}">{{ b.booking_code }}</a></td>
+        <td>{{ b.activity.name }}</td>
+        <td>{{ b.date }} ({{ b.time_slot }})</td>
+        <td>{{ b.people }}</td>
+        <td>Rs. {{ b.total_price }}</td>
+        <td><span class="badge bg-{% if b.status == 'Confirmed' %}success{% elif b.status == 'Cancelled' %}danger{% else %}warning text-dark{% endif %}">{{ b.status }}</span></td>
+        <td>
+          {% if b.status == 'Pending' %}
+          <form method="post" action="{% url 'bookings:cancel_activity' b.pk %}" class="d-inline">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}<tr><td colspan="7" class="text-muted">No activity bookings yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
