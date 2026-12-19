@@ -45,7 +45,7 @@ def register_view(request):
             user.email = email
             user.save()
             Profile.objects.create(user=user, phone=form.cleaned_data.get('phone', ''))
-            login(request, user)
+            login(request, user, backend='accounts.backends.EmailOrUsernameBackend')
             messages.success(request, 'Account created! Welcome to Spero Park.')
             return redirect('park:home')
     else:
