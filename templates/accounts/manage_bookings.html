@@ -30,7 +30,7 @@
         <td>{{ b.visit_date }}</td>
         <td>{{ b.adults }}A, {{ b.children }}C</td>
         <td>Rs. {{ b.total_price }}</td>
-        <td><span class="badge bg-{% if b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{{ b.payment_status }}</span></td>
+        <td><span class="badge bg-{% if b.payment_status == 'Payment Completed' or b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{% if b.payment_status == 'Paid (Test)' %}Payment Completed{% else %}{{ b.payment_status }}{% endif %}</span></td>
         <td><span class="badge bg-secondary">{{ b.status }}</span></td>
         <td>
           <form method="post" action="{% url 'accounts:booking_status' 'ticket' b.pk 'Confirmed' %}" class="d-inline">
@@ -59,7 +59,7 @@
         <td>{{ b.date }} ({{ b.time_slot }})</td>
         <td>{{ b.people }}</td>
         <td>Rs. {{ b.total_price }}</td>
-        <td><span class="badge bg-{% if b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{{ b.payment_status }}</span></td>
+        <td><span class="badge bg-{% if b.payment_status == 'Payment Completed' or b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{% if b.payment_status == 'Paid (Test)' %}Payment Completed{% else %}{{ b.payment_status }}{% endif %}</span></td>
         <td><span class="badge bg-secondary">{{ b.status }}</span></td>
         <td>
           <form method="post" action="{% url 'accounts:booking_status' 'activity' b.pk 'Confirmed' %}" class="d-inline">

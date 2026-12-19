@@ -97,7 +97,7 @@ def test_payment(request, kind, booking_code):
     if request.method == 'POST':
         mode = request.POST.get('mode')
         if mode == 'online_test':
-            booking.payment_status = 'Paid (Test)'
+            booking.payment_status = 'Payment Completed'
             booking.status = 'Confirmed'
             booking.save()
             messages.success(request, f'Test payment successful for {booking.booking_code}!')
