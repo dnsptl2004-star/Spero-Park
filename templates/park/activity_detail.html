@@ -1,20 +1,17 @@
 {% extends "base.html" %}
-{% block title %}{{ activity.name }} | {{ site_settings.park_name }}{% endblock %}
+{% block title %}{{ activity.name }} | {{ park_info.name }}{% endblock %}
 {% block content %}
 <a href="{% url 'park:activity_list' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Activities</a>
 <div class="card">
-  {% if activity.image %}
-    <img src="{{ activity.image.url }}" class="card-img-top" style="max-height:380px;object-fit:cover;" alt="{{ activity.name }}">
-  {% endif %}
+  {% if activity.image %}<img src="{{ activity.image.url }}" class="card-img-top" style="max-height:380px;object-fit:cover;" alt="{{ activity.name }}">{% endif %}
   <div class="card-body">
     <h1 class="h2 fw-bold">{{ activity.name }}</h1>
     <ul class="list-inline text-muted small my-3">
       <li class="list-inline-item me-3"><strong>Timing:</strong> {{ activity.timing }}</li>
-      <li class="list-inline-item me-3"><strong>Age Limit:</strong> {{ activity.age_limit }}</li>
-      <li class="list-inline-item"><strong>Fee Info:</strong> {{ activity.fee_info }}</li>
+      <li class="list-inline-item me-3"><strong>Price:</strong> {{ activity.price }}</li>
+      <li class="list-inline-item"><strong>Age Limit:</strong> {{ activity.age_limit }}</li>
     </ul>
     <p>{{ activity.description }}</p>
-    <a href="{% url 'visitors:booking_create' %}" class="btn btn-park">Register Visit for This Activity</a>
   </div>
 </div>
 {% endblock %}

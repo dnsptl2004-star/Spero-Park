@@ -1,28 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Activities | {{ site_settings.park_name }}{% endblock %}
+{% block title %}Activities | {{ park_info.name }}{% endblock %}
 {% block content %}
 <h1 class="h2 fw-bold text-success mb-3">Park Activities</h1>
-<form method="get" class="row g-2 mb-4">
-  <div class="col-md-9"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search activities..."></div>
-  <div class="col-md-3"><button type="submit" class="btn btn-park w-100">Search</button></div>
-</form>
 <div class="row g-3">
-  {% for act in page_obj %}
+  {% for act in activities %}
   <div class="col-md-4">
     <div class="card h-100 card-hover">
+      {% if act.image %}<img src="{{ act.image.url }}" class="card-img-top img-fallback" alt="{{ act.name }}">{% endif %}
       <div class="card-body">
         <h2 class="h5 card-title">{{ act.name }}</h2>
         <p class="small mb-1"><strong>Timing:</strong> {{ act.timing }}</p>
-        <p class="small mb-1"><strong>Age Limit:</strong> {{ act.age_limit }}</p>
-        <p class="small mb-2"><strong>Fee Info:</strong> {{ act.fee_info }}</p>
-        <p class="small text-muted">{{ act.description|truncatewords:18 }}</p>
-        <a href="{% url 'park:activity_detail' act.slug %}" class="btn btn-sm btn-park">Details</a>
+        <p class="small mb-1"><strong>Price:</strong> {{ act.price }}</p>
+        <p class="small mb-2"><strong>Age Limit:</strong> {{ act.age_limit }}</p>
+        <a href="{% url 'park:activity_detail' act.pk %}" class="btn btn-sm btn-park">View Details</a>
       </div>
     </div>
   </div>
-  {% empty %}
-  <p class="text-muted">No activities found.</p>
-  {% endfor %}
+  {% empty %}<p class="text-muted">No activities available.</p>{% endfor %}
 </div>
-{% include "includes/pagination.html" %}
 {% endblock %}

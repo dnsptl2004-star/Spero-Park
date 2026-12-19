@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ park_info.name }} | Home{% endblock %}
+{% block content %}
+<section class="hero-banner p-4 p-md-5 mb-4">
+  <span class="hero-badge mb-3"><i class="bi bi-clock"></i> {{ park_info.opening_hours }}</span>
+  <h1 class="display-5 fw-bold mb-2">Welcome to {{ park_info.name }}</h1>
+  <p class="lead mb-4">{{ park_info.description }}</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'park:attraction_list' %}" class="btn btn-warning px-4">Explore Attractions</a>
+    <a href="{% url 'visitors:enquiry_create' %}" class="btn btn-outline-light px-4">Contact Us</a>
+  </div>
+</section>
+
+<h2 class="h4 section-heading mb-3"><i class="bi bi-stars text-success"></i> Featured Attractions</h2>
+<div class="row g-3 mb-4">
+  {% for item in attractions %}
+  <div class="col-md-4">
+    <div class="card h-100 card-hover">
+      {% if item.image %}<img src="{{ item.image.url }}" class="card-img-top img-fallback" alt="{{ item.name }}">{% endif %}
+      <div class="card-body">
+        <h3 class="h5 card-title">{{ item.name }}</h3>
+        <p class="small text-muted">{{ item.description|truncatewords:18 }}</p>
+        <a href="{% url 'park:attraction_detail' item.pk %}" class="btn btn-sm btn-park">View Details</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}<p class="text-muted">No attractions added yet.</p>{% endfor %}
+</div>
+
+<h2 class="h4 section-heading mb-3"><i class="bi bi-bicycle text-success"></i> Popular Activities</h2>
+<div class="row g-3 mb-4">
+  {% for act in activities %}
+  <div class="col-md-4">
+    <div class="card h-100 card-hover">
+      <div class="card-body">
+        <h3 class="h5 card-title">{{ act.name }}</h3>
+        <p class="small mb-1"><strong>Timing:</strong> {{ act.timing }}</p>
+        <p class="small mb-2"><strong>Price:</strong> {{ act.price }}</p>
+        <a href="{% url 'park:activity_detail' act.pk %}" class="btn btn-sm btn-outline-success">Details</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}<p class="text-muted">No activities added yet.</p>{% endfor %}
+</div>
+
+<h2 class="h4 section-heading mb-3"><i class="bi bi-building-check text-success"></i> Park Facilities</h2>
+<div class="row g-3">
+  {% for f in facilities %}
+  <div class="col-md-4">
+    <div class="card h-100 card-hover">
+      <div class="card-body">
+        <h3 class="h5 card-title">{{ f.name }}</h3>
+        <p class="small text-muted">{{ f.description|truncatewords:18 }}</p>
+        <a href="{% url 'park:facility_detail' f.pk %}" class="btn btn-sm btn-outline-success">View</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}<p class="text-muted">No facilities added yet.</p>{% endfor %}
+</div>
+{% endblock %}

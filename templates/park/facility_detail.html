@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ facility.name }} | {{ park_info.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'park:facility_list' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Facilities</a>
+<div class="card">
+  {% if facility.image %}<img src="{{ facility.image.url }}" class="card-img-top" style="max-height:380px;object-fit:cover;" alt="{{ facility.name }}">{% endif %}
+  <div class="card-body">
+    <h1 class="h2 fw-bold">{{ facility.name }}</h1>
+    <p class="mt-2">{{ facility.description }}</p>
+  </div>
+</div>
+{% endblock %}

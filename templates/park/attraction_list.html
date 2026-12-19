@@ -1,39 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Attractions | {{ site_settings.park_name }}{% endblock %}
+{% block title %}Attractions | {{ park_info.name }}{% endblock %}
 {% block content %}
 <h1 class="h2 fw-bold text-success mb-3">Park Attractions</h1>
-<form method="get" class="row g-2 mb-4">
-  <div class="col-md-5"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search attractions..."></div>
-  <div class="col-md-4">
-    <select name="category" class="form-select">
-      <option value="">All Categories</option>
-      {% for val, label in categories %}
-        <option value="{{ val }}" {% if selected_category == val %}selected{% endif %}>{{ label }}</option>
-      {% endfor %}
-    </select>
-  </div>
-  <div class="col-md-3"><button type="submit" class="btn btn-park w-100">Filter</button></div>
-</form>
 <div class="row g-3">
-  {% for item in page_obj %}
+  {% for item in attractions %}
   <div class="col-md-4">
     <div class="card h-100 card-hover">
-      {% if item.image %}
-        <img src="{{ item.image.url }}" class="card-img-top img-fallback" alt="{{ item.name }}">
-      {% else %}
-        <div class="img-fallback d-flex align-items-center justify-content-center text-success fw-semibold">{{ item.get_category_display }}</div>
-      {% endif %}
+      {% if item.image %}<img src="{{ item.image.url }}" class="card-img-top img-fallback" alt="{{ item.name }}">{% endif %}
       <div class="card-body">
-        <span class="badge bg-success-subtle text-success mb-2">{{ item.get_category_display }}</span>
         <h2 class="h5 card-title">{{ item.name }}</h2>
+        {% if item.location_note %}<p class="small text-success mb-1"><i class="bi bi-geo-alt"></i> {{ item.location_note }}</p>{% endif %}
         <p class="small text-muted">{{ item.description|truncatewords:20 }}</p>
-        <a href="{% url 'park:attraction_detail' item.slug %}" class="btn btn-sm btn-park">View Details</a>
+        <a href="{% url 'park:attraction_detail' item.pk %}" class="btn btn-sm btn-park">View Details</a>
       </div>
     </div>
   </div>
-  {% empty %}
-  <p class="text-muted">No attractions found.</p>
-  {% endfor %}
+  {% empty %}<p class="text-muted">No attractions available.</p>{% endfor %}
 </div>
-{% include "includes/pagination.html" %}
 {% endblock %}

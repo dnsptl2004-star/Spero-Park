@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Visitor Info | {{ park_info.name }}{% endblock %}
+{% block content %}
+<h1 class="h2 fw-bold text-success mb-3">Visitor Services & Information</h1>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5 fw-bold"><i class="bi bi-clock text-success"></i> Opening Hours & Contact</h2>
+      <p class="mb-2"><strong>Hours:</strong> {{ park_info.opening_hours }}</p>
+      <p class="mb-2"><strong>Address:</strong> {{ park_info.address }}</p>
+      <p class="mb-2"><strong>Phone:</strong> {{ park_info.phone }}</p>
+      <p class="mb-0"><strong>Email:</strong> {{ park_info.email }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5 fw-bold"><i class="bi bi-shield-check text-success"></i> Park Rules & Directions</h2>
+      <ul class="small mb-2">
+        <li>Please keep the park clean and use waste bins.</li>
+        <li>Pets must be kept on a leash at all times.</li>
+        <li>No littering, smoking, or open fires inside park grounds.</li>
+        <li>Follow safety instructions at lakes and activity zones.</li>
+      </ul>
+      <p class="small text-muted mb-0"><strong>Directions:</strong> Accessible via City Bus Route 12 and Green Valley Metro Station.</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

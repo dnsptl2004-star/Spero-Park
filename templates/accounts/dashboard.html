@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | {{ park_info.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <h1 class="h2 fw-bold text-success mb-0">Admin Dashboard</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'accounts:park_info_edit' %}" class="btn btn-sm btn-outline-secondary">Edit Park Info</a>
+    <a href="{% url 'accounts:enquiry_list' %}" class="btn btn-sm btn-park">View Enquiries</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">Facilities</div>
+      <div class="h3 fw-bold text-success mb-2">{{ facility_count }}</div>
+      <a href="{% url 'accounts:item_list' 'facility' %}" class="btn btn-sm btn-outline-success">Manage</a>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">Attractions</div>
+      <div class="h3 fw-bold text-success mb-2">{{ attraction_count }}</div>
+      <a href="{% url 'accounts:item_list' 'attraction' %}" class="btn btn-sm btn-outline-success">Manage</a>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">Activities</div>
+      <div class="h3 fw-bold text-success mb-2">{{ activity_count }}</div>
+      <a href="{% url 'accounts:item_list' 'activity' %}" class="btn btn-sm btn-outline-success">Manage</a>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <div class="small text-muted">New Enquiries</div>
+      <div class="h3 fw-bold text-warning mb-2">{{ new_enquiry_count }}</div>
+      <a href="{% url 'accounts:enquiry_list' %}" class="btn btn-sm btn-outline-warning">Open</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

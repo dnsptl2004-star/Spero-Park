@@ -1,16 +1,13 @@
 {% extends "base.html" %}
-{% block title %}{{ attraction.name }} | {{ site_settings.park_name }}{% endblock %}
+{% block title %}{{ attraction.name }} | {{ park_info.name }}{% endblock %}
 {% block content %}
 <a href="{% url 'park:attraction_list' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Attractions</a>
 <div class="card">
-  {% if attraction.image %}
-    <img src="{{ attraction.image.url }}" class="card-img-top" style="max-height:420px;object-fit:cover;" alt="{{ attraction.name }}">
-  {% endif %}
+  {% if attraction.image %}<img src="{{ attraction.image.url }}" class="card-img-top" style="max-height:400px;object-fit:cover;" alt="{{ attraction.name }}">{% endif %}
   <div class="card-body">
-    <span class="badge bg-success-subtle text-success mb-2">{{ attraction.get_category_display }}</span>
     <h1 class="h2 fw-bold">{{ attraction.name }}</h1>
-    <p class="mt-3">{{ attraction.description }}</p>
-    <a href="{% url 'visitors:booking_create' %}" class="btn btn-park mt-2">Plan a Visit</a>
+    {% if attraction.location_note %}<p class="text-success small"><i class="bi bi-geo-alt"></i> {{ attraction.location_note }}</p>{% endif %}
+    <p class="mt-2">{{ attraction.description }}</p>
   </div>
 </div>
 {% endblock %}

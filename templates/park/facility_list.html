@@ -1,34 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Facilities | {{ site_settings.park_name }}{% endblock %}
+{% block title %}Facilities | {{ park_info.name }}{% endblock %}
 {% block content %}
 <h1 class="h2 fw-bold text-success mb-3">Park Facilities</h1>
-<form method="get" class="row g-2 mb-4">
-  <div class="col-md-5"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search facilities..."></div>
-  <div class="col-md-4">
-    <select name="category" class="form-select">
-      <option value="">All Categories</option>
-      {% for val, label in categories %}
-        <option value="{{ val }}" {% if selected_category == val %}selected{% endif %}>{{ label }}</option>
-      {% endfor %}
-    </select>
-  </div>
-  <div class="col-md-3"><button type="submit" class="btn btn-park w-100">Filter</button></div>
-</form>
 <div class="row g-3">
-  {% for f in page_obj %}
+  {% for f in facilities %}
   <div class="col-md-4">
     <div class="card h-100 card-hover">
+      {% if f.image %}<img src="{{ f.image.url }}" class="card-img-top img-fallback" alt="{{ f.name }}">{% endif %}
       <div class="card-body">
-        <span class="badge bg-success-subtle text-success mb-2">{{ f.get_category_display }}</span>
         <h2 class="h5 card-title">{{ f.name }}</h2>
-        <p class="small text-muted">{{ f.description }}</p>
-        {% if f.location_note %}<p class="small mb-0"><strong>Location:</strong> {{ f.location_note }}</p>{% endif %}
+        <p class="small text-muted">{{ f.description|truncatewords:20 }}</p>
+        <a href="{% url 'park:facility_detail' f.pk %}" class="btn btn-sm btn-park">View Details</a>
       </div>
     </div>
   </div>
-  {% empty %}
-  <p class="text-muted">No facilities found.</p>
-  {% endfor %}
+  {% empty %}<p class="text-muted">No facilities available.</p>{% endfor %}
 </div>
-{% include "includes/pagination.html" %}
 {% endblock %}

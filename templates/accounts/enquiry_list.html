@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Enquiries | Admin{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 fw-bold text-success mb-0">Visitor Enquiries</h1>
+  <a href="{% url 'accounts:dashboard' %}" class="btn btn-sm btn-outline-secondary">Back to Dashboard</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Subject</th><th>From</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for e in enquiries %}
+      <tr>
+        <td class="fw-semibold">{{ e.subject }}</td>
+        <td>{{ e.name }}<br><small class="text-muted">{{ e.email }} {{ e.phone }}</small></td>
+        <td class="small">{{ e.message|truncatewords:15 }}</td>
+        <td><span class="badge bg-secondary">{{ e.get_status_display }}</span></td>
+        <td>
+          <form method="post" action="{% url 'accounts:enquiry_mark' e.pk 'read' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-primary">Read</button>
+          </form>
+          <form method="post" action="{% url 'accounts:enquiry_mark' e.pk 'replied' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-success">Replied</button>
+          </form>
+          <form method="post" action="{% url 'accounts:enquiry_delete' e.pk %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-muted">No enquiries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
