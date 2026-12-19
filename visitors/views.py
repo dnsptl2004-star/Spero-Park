@@ -1,5 +1,6 @@
 """Public views for Enquiry (M09), Feedback (M10), and Visit Registration (M11)."""
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import EnquiryForm, FeedbackForm, VisitBookingForm
 from .models import Feedback, VisitBooking
@@ -32,6 +33,7 @@ def feedback_list(request):
     return render(request, 'visitors/feedback_list.html', {'form': form, 'feedbacks': feedbacks})
 
 
+@login_required
 def booking_create(request):
     """Visit registration form generating a unique booking code (M11)."""
     if request.method == 'POST':

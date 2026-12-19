@@ -1,5 +1,6 @@
 """Tests for public pages, forms, booking code uniqueness, and CSV import."""
 from datetime import timedelta
+from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -13,6 +14,7 @@ class PublicPagesAndFormsTests(TestCase):
         self.facility = Facility.objects.create(name='Test Restroom', category='restroom', description='Clean')
         self.attraction = Attraction.objects.create(name='Test Garden', category='garden', description='Green')
         self.activity = Activity.objects.create(name='Test Boating', description='Fun boating')
+        self.user = User.objects.create_user('testvisitor', 'test@example.com', 'Demo@12345')
 
     def test_public_pages_return_200(self):
         urls = [
@@ -31,13 +33,17 @@ class PublicPagesAndFormsTests(TestCase):
             reverse('park:faq_list'),
             reverse('visitors:enquiry_create'),
             reverse('visitors:feedback_list'),
-            reverse('visitors:booking_create'),
         ]
         for url in urls:
             resp = self.client.get(url)
             self.assertEqual(resp.status_code, 200, f'Failed on {url}')
 
     def test_booking_code_uniqueness_and_valid_form(self):
+        # Anonymous user should be redirected to login
+        anon_resp = self.client.get(reverse('visitors:booking_create'))
+        self.assertEqual(anon_resp.status_code, 302)
+
+        self.client.force_login(self.user)
         future_date = timezone.localdate() + timedelta(days=3)
         resp = self.client.post(
             reverse('visitors:booking_create'),
@@ -60,6 +66,7 @@ class PublicPagesAndFormsTests(TestCase):
         self.assertNotEqual(b1.booking_code, b2.booking_code)
 
     def test_invalid_past_booking_date_and_honeypot(self):
+        self.client.force_login(self.user)
         past_date = timezone.localdate() - timedelta(days=2)
         resp = self.client.post(
             reverse('visitors:booking_create'),
