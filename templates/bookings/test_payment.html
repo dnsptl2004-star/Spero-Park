@@ -1,23 +1,84 @@
 {% extends "base.html" %}
-{% block title %}Test Payment | {{ park_info.name }}{% endblock %}
+{% block title %}Secure Checkout (Demo) | {{ park_info.name }}{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <div class="card shadow-sm">
-      <div class="card-body p-4 text-center">
-        <span class="badge bg-info text-dark mb-2">Test Mode (No Real Money)</span>
-        <h1 class="h4 fw-bold">Complete Your Booking</h1>
-        <p class="small text-muted mb-1">Booking Code: <strong>{{ booking.booking_code }}</strong></p>
-        <p class="display-6 fw-bold text-success my-3">Rs. {{ booking.total_price }}</p>
+<div class="row justify-content-center py-2">
+  <div class="col-md-7 col-lg-6">
+    <div class="card auth-card">
+      <div class="auth-header py-3">
+        <span class="badge bg-warning text-dark mb-1">Project Demo Mode — No Real Money</span>
+        <h1 class="h4 fw-bold mb-0"><i class="bi bi-shield-lock-fill me-1"></i> SperoPay Checkout</h1>
+      </div>
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center bg-light rounded p-3 mb-4">
+          <div>
+            <div class="small text-muted">Booking Code</div>
+            <div class="fw-bold">{{ booking.booking_code }}</div>
+          </div>
+          <div class="text-end">
+            <div class="small text-muted">Amount Payable</div>
+            <div class="h4 fw-bold text-success mb-0">Rs. {{ booking.total_price }}</div>
+          </div>
+        </div>
 
-        <form method="post" class="d-grid gap-2">
+        <ul class="nav nav-pills nav-fill mb-3" id="payTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#upiTab" type="button">
+              <i class="bi bi-phone me-1"></i> UPI
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#cardTab" type="button">
+              <i class="bi bi-credit-card me-1"></i> Card
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#netTab" type="button">
+              <i class="bi bi-bank me-1"></i> Net Banking
+            </button>
+          </li>
+        </ul>
+
+        <form method="post">
           {% csrf_token %}
-          <button type="submit" name="mode" value="online_test" class="btn btn-park py-2">
-            <i class="bi bi-credit-card me-1"></i> Pay Now (Test Online Payment)
-          </button>
-          <button type="submit" name="mode" value="entrance" class="btn btn-outline-secondary py-2">
-            Pay at Park Entrance
-          </button>
+          <div class="tab-content mb-3">
+            <div class="tab-pane fade show active" id="upiTab">
+              <label class="form-label small fw-semibold">Enter UPI ID (Demo)</label>
+              <input type="text" class="form-control" placeholder="example@upi" value="visitor@speropay">
+            </div>
+            <div class="tab-pane fade" id="cardTab">
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Card Number (Demo)</label>
+                <input type="text" class="form-control" placeholder="4242 •••• •••• 4242" value="4242 4242 4242 4242">
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">Expiry</label>
+                  <input type="text" class="form-control" placeholder="MM/YY" value="12/28">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">CVV</label>
+                  <input type="password" class="form-control" placeholder="123" value="123">
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="netTab">
+              <label class="form-label small fw-semibold">Select Bank (Demo)</label>
+              <select class="form-select">
+                <option>State Bank of India (Demo)</option>
+                <option>HDFC Bank (Demo)</option>
+                <option>ICICI Bank (Demo)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" name="mode" value="online_test" class="btn btn-park py-2">
+              <i class="bi bi-lock-fill me-1"></i> Pay Rs. {{ booking.total_price }} (Test Mode)
+            </button>
+            <button type="submit" name="mode" value="entrance" class="btn btn-outline-secondary py-2">
+              Pay at Park Entrance Instead
+            </button>
+          </div>
         </form>
       </div>
     </div>
