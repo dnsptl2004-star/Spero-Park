@@ -11,7 +11,7 @@ class RegisterForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ['username', 'full_name', 'email', 'phone', 'password1', 'password2']
+        fields = ['full_name', 'email', 'phone', 'password1', 'password2']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

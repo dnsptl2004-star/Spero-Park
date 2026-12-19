@@ -13,20 +13,19 @@ class EndToEndBookingFlowTests(TestCase):
         self.activity = Activity.objects.create(name='Boating', description='Fun', price='Rs. 100')
 
     def test_register_login_book_my_bookings_admin_confirm(self):
-        # 1. Register visitor
+        # 1. Register visitor (without username field)
         resp = self.client.post(
             reverse('accounts:register'),
             {
-                'username': 'newvisitor',
                 'full_name': 'New Visitor',
-                'email': 'new@example.com',
+                'email': 'newvisitor@example.com',
                 'phone': '9876543210',
                 'password1': 'pass123',
                 'password2': 'pass123',
             },
         )
         self.assertEqual(resp.status_code, 302)
-        user = User.objects.get(username='newvisitor')
+        user = User.objects.get(email='newvisitor@example.com')
         self.assertFalse(user.is_staff)
 
         # 2. Book ticket & activity

@@ -33,8 +33,16 @@ def register_view(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
+            email = form.cleaned_data['email']
+            base_username = email.split('@')[0]
+            username = base_username
+            counter = 1
+            while User.objects.filter(username=username).exists():
+                username = f'{base_username}{counter}'
+                counter += 1
+            user.username = username
             user.first_name = form.cleaned_data['full_name']
-            user.email = form.cleaned_data['email']
+            user.email = email
             user.save()
             Profile.objects.create(user=user, phone=form.cleaned_data.get('phone', ''))
             login(request, user)
