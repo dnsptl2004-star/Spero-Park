@@ -48,6 +48,7 @@
   {% for act in activities %}
   <div class="col-md-4">
     <div class="card h-100 card-hover">
+      {% if act.image %}<img src="{{ act.image.url }}" class="card-img-top img-fallback" alt="{{ act.name }}">{% endif %}
       <div class="card-body">
         <h3 class="h5 card-title">{{ act.name }}</h3>
         <p class="small mb-1"><strong>Timing:</strong> {{ act.timing }}</p>
@@ -64,6 +65,7 @@
   {% for f in facilities %}
   <div class="col-md-4">
     <div class="card h-100 card-hover">
+      {% if f.image %}<img src="{{ f.image.url }}" class="card-img-top img-fallback" alt="{{ f.name }}">{% endif %}
       <div class="card-body">
         <h3 class="h5 card-title">{{ f.name }}</h3>
         <p class="small text-muted">{{ f.description|truncatewords:18 }}</p>
