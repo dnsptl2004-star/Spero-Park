@@ -31,7 +31,7 @@ def book_ticket(request):
             booking.user = request.user
             booking.total_price = (booking.adults * info.adult_price) + (booking.children * info.child_price)
             booking.save()
-            return redirect('bookings:confirmation', kind='ticket', booking_code=booking.booking_code)
+            return redirect('bookings:test_payment', kind='ticket', booking_code=booking.booking_code)
     else:
         form = TicketBookingForm()
     return render(request, 'bookings/book_ticket.html', {'form': form, 'park_info': info})
@@ -48,7 +48,7 @@ def book_activity(request):
             unit_price = _extract_price(booking.activity.price)
             booking.total_price = unit_price * booking.people
             booking.save()
-            return redirect('bookings:confirmation', kind='activity', booking_code=booking.booking_code)
+            return redirect('bookings:test_payment', kind='activity', booking_code=booking.booking_code)
     else:
         form = ActivityBookingForm()
     return render(request, 'bookings/book_activity.html', {'form': form})
@@ -84,6 +84,28 @@ def cancel_activity(request, pk):
         booking.save()
         messages.info(request, f'Activity booking {booking.booking_code} has been cancelled.')
     return redirect('bookings:my_bookings')
+
+
+@login_required
+def test_payment(request, kind, booking_code):
+    """Simulated test payment page (no real payment gateway)."""
+    if kind == 'ticket':
+        booking = get_object_or_404(TicketBooking, booking_code=booking_code, user=request.user)
+    else:
+        booking = get_object_or_404(ActivityBooking, booking_code=booking_code, user=request.user)
+
+    if request.method == 'POST':
+        mode = request.POST.get('mode')
+        if mode == 'online_test':
+            booking.payment_status = 'Paid (Test)'
+            booking.status = 'Confirmed'
+            booking.save()
+            messages.success(request, f'Test payment successful for {booking.booking_code}!')
+        else:
+            messages.info(request, 'Booking saved. Please pay at the park entrance.')
+        return redirect('bookings:confirmation', kind=kind, booking_code=booking.booking_code)
+
+    return render(request, 'bookings/test_payment.html', {'booking': booking, 'kind': kind})
 
 
 @login_required

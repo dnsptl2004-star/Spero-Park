@@ -16,7 +16,7 @@
           <p class="mb-1"><strong>Date & Slot:</strong> {{ booking.date }} ({{ booking.time_slot }})</p>
           <p class="mb-1"><strong>People:</strong> {{ booking.people }}</p>
         {% endif %}
-        <p class="mb-3"><strong>Total Price:</strong> Rs. {{ booking.total_price }} <span class="text-muted">(Pay at the park entrance)</span></p>
+        <p class="mb-3"><strong>Total Price:</strong> Rs. {{ booking.total_price }} <span class="badge bg-info text-dark ms-1">{{ booking.payment_status }}</span></p>
         <div class="d-flex justify-content-center gap-2">
           <button onclick="window.print()" class="btn btn-outline-success">Print</button>
           <a href="{% url 'bookings:my_bookings' %}" class="btn btn-park">My Bookings</a>
