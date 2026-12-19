@@ -21,7 +21,7 @@
 <h2 class="h5 fw-bold mb-2">Park Entry Tickets</h2>
 <div class="table-responsive mb-4">
   <table class="table table-striped align-middle">
-    <thead><tr><th>Code</th><th>User</th><th>Date</th><th>People</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <thead><tr><th>Code</th><th>User</th><th>Date</th><th>People</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
     <tbody>
       {% for b in tickets %}
       <tr>
@@ -30,6 +30,7 @@
         <td>{{ b.visit_date }}</td>
         <td>{{ b.adults }}A, {{ b.children }}C</td>
         <td>Rs. {{ b.total_price }}</td>
+        <td><span class="badge bg-{% if b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{{ b.payment_status }}</span></td>
         <td><span class="badge bg-secondary">{{ b.status }}</span></td>
         <td>
           <form method="post" action="{% url 'accounts:booking_status' 'ticket' b.pk 'Confirmed' %}" class="d-inline">
@@ -48,7 +49,7 @@
 <h2 class="h5 fw-bold mb-2">Activity Bookings</h2>
 <div class="table-responsive">
   <table class="table table-striped align-middle">
-    <thead><tr><th>Code</th><th>User</th><th>Activity</th><th>Date & Slot</th><th>People</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <thead><tr><th>Code</th><th>User</th><th>Activity</th><th>Date & Slot</th><th>People</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
     <tbody>
       {% for b in activities %}
       <tr>
@@ -58,6 +59,7 @@
         <td>{{ b.date }} ({{ b.time_slot }})</td>
         <td>{{ b.people }}</td>
         <td>Rs. {{ b.total_price }}</td>
+        <td><span class="badge bg-{% if b.payment_status == 'Paid (Test)' %}info text-dark{% else %}light text-dark border{% endif %}">{{ b.payment_status }}</span></td>
         <td><span class="badge bg-secondary">{{ b.status }}</span></td>
         <td>
           <form method="post" action="{% url 'accounts:booking_status' 'activity' b.pk 'Confirmed' %}" class="d-inline">
