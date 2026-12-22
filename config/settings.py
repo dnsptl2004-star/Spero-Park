@@ -97,6 +97,13 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 if os.environ.get('CLOUDINARY_URL'):
+    from urllib.parse import urlparse
+    _c_url = urlparse(os.environ['CLOUDINARY_URL'])
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': _c_url.hostname,
+        'API_KEY': _c_url.username,
+        'API_SECRET': _c_url.password,
+    }
     STORAGES = {
         'default': {'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage'},
         'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
