@@ -73,8 +73,8 @@ class GalleryImageForm(_BootstrapMixin, forms.ModelForm):
     def save(self, commit=True):
         instance = super().save(commit=False)
         existing = self.cleaned_data.get('existing_image')
-        if existing and not self.cleaned_data.get('image'):
-            instance.image.name = existing
+        if existing and not self.files.get('image'):
+            instance.image = existing
         if commit:
             instance.save()
         return instance
