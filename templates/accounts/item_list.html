@@ -14,7 +14,7 @@
     <tbody>
       {% for item in items %}
       <tr>
-        <td>{{ item.name }}</td>
+        <td>{{ item.name|default:item.title }}</td>
         <td>{% if item.is_active %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
         <td>
           <a href="{% url 'accounts:item_edit' model_key item.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>

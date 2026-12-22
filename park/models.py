@@ -96,6 +96,7 @@ class GalleryImage(models.Model):
     """Park photos uploaded by admin."""
     title = models.CharField(max_length=150)
     image = models.ImageField(upload_to='gallery/')
+    is_active = models.BooleanField(default=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -45,9 +45,39 @@ class EventForm(_BootstrapMixin, forms.ModelForm):
 
 
 class GalleryImageForm(_BootstrapMixin, forms.ModelForm):
+    existing_image = forms.ChoiceField(
+        required=False,
+        label='Or pick an existing image (Activities / Facilities / Attractions)',
+    )
+
     class Meta:
         model = GalleryImage
-        fields = ['title', 'image']
+        fields = ['title', 'image', 'is_active']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['image'].required = False
+        choices = [('', '--- Upload a new image above ---')]
+        for model_cls, label in [(Activity, 'Activity'), (Facility, 'Facility'), (Attraction, 'Attraction')]:
+            for obj in model_cls.objects.exclude(image='').exclude(image__isnull=True):
+                choices.append((obj.image.name, f'{label}: {obj}'))
+        self.fields['existing_image'].choices = choices
+        self.fields['existing_image'].widget.attrs['class'] = 'form-select'
+
+    def clean(self):
+        cleaned = super().clean()
+        if not cleaned.get('image') and not cleaned.get('existing_image') and not self.instance.pk:
+            raise forms.ValidationError('Please upload an image or pick an existing image.')
+        return cleaned
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        existing = self.cleaned_data.get('existing_image')
+        if existing and not self.cleaned_data.get('image'):
+            instance.image.name = existing
+        if commit:
+            instance.save()
+        return instance
 
 
 class ReviewForm(_BootstrapMixin, forms.ModelForm):

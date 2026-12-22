@@ -101,7 +101,7 @@ def event_list(request):
 
 
 def gallery_list(request):
-    photos = GalleryImage.objects.all()
+    photos = GalleryImage.objects.filter(is_active=True)
     return render(request, 'park/gallery_list.html', {'photos': photos})
 
 
