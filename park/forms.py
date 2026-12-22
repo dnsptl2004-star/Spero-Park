@@ -76,7 +76,7 @@ class GalleryImageForm(_BootstrapMixin, forms.ModelForm):
         existing = self.cleaned_data.get('existing_image')
         if existing and not self.files.get('image'):
             instance.image = existing
-            if not instance.title:
+            if not self.cleaned_data.get('title') or self.cleaned_data.get('title') == self.initial.get('title'):
                 label = dict(self.fields['existing_image'].choices).get(existing, 'Park Photo')
                 instance.title = label.split(': ', 1)[-1]
         if not instance.title:
