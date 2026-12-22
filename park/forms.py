@@ -56,6 +56,7 @@ class GalleryImageForm(_BootstrapMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['title'].required = False
         self.fields['image'].required = False
         choices = [('', '--- Upload a new image above ---')]
         for model_cls, label in [(Activity, 'Activity'), (Facility, 'Facility'), (Attraction, 'Attraction')]:
@@ -75,6 +76,11 @@ class GalleryImageForm(_BootstrapMixin, forms.ModelForm):
         existing = self.cleaned_data.get('existing_image')
         if existing and not self.files.get('image'):
             instance.image = existing
+            if not instance.title:
+                label = dict(self.fields['existing_image'].choices).get(existing, 'Park Photo')
+                instance.title = label.split(': ', 1)[-1]
+        if not instance.title:
+            instance.title = 'Park Photo'
         if commit:
             instance.save()
         return instance
