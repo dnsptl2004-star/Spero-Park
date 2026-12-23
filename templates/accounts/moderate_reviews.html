@@ -12,7 +12,7 @@
       {% for r in reviews %}
       <tr>
         <td>{{ r.user.username }}</td>
-        <td>{{ r.activity|default:r.attraction }}</td>
+        <td>{{ r.activity|default:r.attraction|default:"Spero Park (General)" }}</td>
         <td>{{ r.rating }}/5</td>
         <td class="small">{{ r.comment }}</td>
         <td>{% if r.is_visible %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">Hidden</span>{% endif %}</td>

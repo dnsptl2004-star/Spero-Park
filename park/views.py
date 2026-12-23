@@ -1,15 +1,27 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import ReviewForm
-from .models import Activity, Attraction, Event, Facility, GalleryImage
+from .models import Activity, Attraction, Event, Facility, GalleryImage, Review
 
 
 def home(request):
-    """Home page: park overview, highlights, active events, and contact info."""
+    """Home page: park overview, highlights, active events, park reviews, and contact info."""
+    if request.method == 'POST' and request.user.is_authenticated:
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            rev = form.save(commit=False)
+            rev.user = request.user
+            rev.save()
+            messages.success(request, 'Thank you for reviewing Spero Park!')
+            return redirect('park:home')
+    else:
+        form = ReviewForm()
+
     facilities = Facility.objects.filter(is_active=True)[:3]
     attractions = Attraction.objects.filter(is_active=True)[:3]
     activities = Activity.objects.filter(is_active=True)[:3]
     events = Event.objects.filter(is_active=True)[:3]
+    reviews = Review.objects.filter(activity__isnull=True, attraction__isnull=True, is_visible=True).select_related('user')[:6]
     return render(
         request,
         'park/home.html',
@@ -18,6 +30,8 @@ def home(request):
             'attractions': attractions,
             'activities': activities,
             'events': events,
+            'reviews': reviews,
+            'review_form': form,
         },
     )
 

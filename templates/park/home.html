@@ -75,4 +75,33 @@
   </div>
   {% empty %}<p class="text-muted">No facilities added yet.</p>{% endfor %}
 </div>
+
+<h2 class="h4 section-heading mt-5 mb-3"><i class="bi bi-chat-square-quote text-success"></i> Visitor Reviews for {{ park_info.name }}</h2>
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card"><div class="card-body">
+      <h3 class="h6 fw-bold mb-3">Leave a Park Review</h3>
+      {% if user.is_authenticated %}
+        <form method="post">
+          {% csrf_token %}
+          {{ review_form.as_p }}
+          <button type="submit" class="btn btn-park btn-sm">Submit Review</button>
+        </form>
+      {% else %}
+        <p class="small text-muted mb-0"><a href="{% url 'accounts:login' %}">Login</a> to leave a review for {{ park_info.name }}.</p>
+      {% endif %}
+    </div></div>
+  </div>
+  <div class="col-md-7">
+    {% for r in reviews %}
+      <div class="card mb-2"><div class="card-body py-2">
+        <strong>{{ r.user.first_name|default:r.user.username }}</strong>
+        <span class="badge bg-warning text-dark ms-1">{{ r.rating }}/5</span>
+        <p class="small mb-0 mt-1">{{ r.comment }}</p>
+      </div></div>
+    {% empty %}
+      <p class="text-muted small">No park reviews yet. Be the first to review!</p>
+    {% endfor %}
+  </div>
+</div>
 {% endblock %}
