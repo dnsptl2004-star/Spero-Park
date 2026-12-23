@@ -235,8 +235,11 @@ def item_delete(request, model_key, pk):
 @login_required
 def enquiry_list(request):
     _require_admin(request.user)
+    status = request.GET.get('status', '').strip()
     enquiries = Enquiry.objects.all()
-    return render(request, 'accounts/enquiry_list.html', {'enquiries': enquiries})
+    if status:
+        enquiries = enquiries.filter(status=status)
+    return render(request, 'accounts/enquiry_list.html', {'enquiries': enquiries, 'selected_status': status})
 
 
 @login_required
