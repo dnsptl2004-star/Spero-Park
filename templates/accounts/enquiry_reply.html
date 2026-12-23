@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Reply to Enquiry | Admin{% endblock %}
+{% block content %}
+<a href="{% url 'accounts:enquiry_list' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Enquiries</a>
+<div class="card mb-3"><div class="card-body">
+  <h1 class="h4 fw-bold">{{ enquiry.subject }}</h1>
+  <p class="small text-muted">From: {{ enquiry.name }} ({{ enquiry.email }} {{ enquiry.phone }})</p>
+  <p class="mb-0">{{ enquiry.message }}</p>
+</div></div>
+<div class="card"><div class="card-body">
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="reply_text">Admin Reply</label>
+      <textarea name="reply_text" id="reply_text" rows="4" class="form-control" required>{{ enquiry.reply_text }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-park">Send / Save Reply</button>
+  </form>
+</div></div>
+{% endblock %}

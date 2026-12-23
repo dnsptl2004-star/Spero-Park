@@ -49,6 +49,7 @@ urlpatterns = [
     path('manage/<str:model_key>/<int:pk>/edit/', views.item_save, name='item_edit'),
     path('manage/<str:model_key>/<int:pk>/delete/', views.item_delete, name='item_delete'),
     path('enquiries/', views.enquiry_list, name='enquiry_list'),
+    path('enquiries/<int:pk>/reply/', views.enquiry_reply, name='enquiry_reply'),
     path('enquiries/<int:pk>/mark/<str:status>/', views.enquiry_mark, name='enquiry_mark'),
     path('enquiries/<int:pk>/delete/', views.enquiry_delete, name='enquiry_delete'),
     path('reviews/', views.moderate_reviews, name='moderate_reviews'),

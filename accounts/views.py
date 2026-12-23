@@ -243,6 +243,21 @@ def enquiry_list(request):
 
 
 @login_required
+def enquiry_reply(request, pk):
+    _require_admin(request.user)
+    enquiry = get_object_or_404(Enquiry, pk=pk)
+    if request.method == 'POST':
+        reply_text = request.POST.get('reply_text', '').strip()
+        if reply_text:
+            enquiry.reply_text = reply_text
+            enquiry.status = 'replied'
+            enquiry.save()
+            messages.success(request, 'Reply saved and enquiry marked as Replied.')
+            return redirect('accounts:enquiry_list')
+    return render(request, 'accounts/enquiry_reply.html', {'enquiry': enquiry})
+
+
+@login_required
 def enquiry_mark(request, pk, status):
     _require_admin(request.user)
     enquiry = get_object_or_404(Enquiry, pk=pk)

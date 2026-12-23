@@ -24,16 +24,16 @@
       <tr>
         <td class="fw-semibold">{{ e.subject }}</td>
         <td>{{ e.name }}<br><small class="text-muted">{{ e.email }} {{ e.phone }}</small></td>
-        <td class="small">{{ e.message|truncatewords:15 }}</td>
+        <td class="small">
+          {{ e.message|truncatewords:15 }}
+          {% if e.reply_text %}<div class="text-success mt-1"><strong>Reply:</strong> {{ e.reply_text|truncatewords:15 }}</div>{% endif %}
+        </td>
         <td><span class="badge bg-{% if e.status == 'replied' %}success{% elif e.status == 'read' %}info text-dark{% else %}warning text-dark{% endif %}">{{ e.get_status_display }}</span></td>
         <td>
+          <a href="{% url 'accounts:enquiry_reply' e.pk %}" class="btn btn-sm btn-park">Reply</a>
           <form method="post" action="{% url 'accounts:enquiry_mark' e.pk 'read' %}" class="d-inline">
             {% csrf_token %}
             <button type="submit" class="btn btn-sm btn-outline-primary">Read</button>
-          </form>
-          <form method="post" action="{% url 'accounts:enquiry_mark' e.pk 'replied' %}" class="d-inline">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-sm btn-outline-success">Replied</button>
           </form>
           <form method="post" action="{% url 'accounts:enquiry_delete' e.pk %}" class="d-inline">
             {% csrf_token %}
