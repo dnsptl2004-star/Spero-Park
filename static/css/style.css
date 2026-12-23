@@ -272,3 +272,21 @@ main {
     display: none !important;
   }
 }
+
+/* Mobile View Polish */
+@media (max-width: 767.98px) {
+  .hero-banner {
+    padding: 1.5rem !important;
+    border-radius: 1rem;
+  }
+  .hero-banner .display-5 {
+    font-size: 1.75rem;
+  }
+  .table {
+    font-size: 0.85rem;
+  }
+  .btn-sm {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.8rem;
+  }
+}
